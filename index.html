@@ -1,0 +1,3593 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Solo Leveling System | نظام العاهل المتكامل </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Anime-style Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Rajdhani:wght@500;600;700&family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Noto+Sans+JP:wght@400;700;900&family=Zen+Dots&family=Black+Ops+One&family=Teko:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'cairo': ['Cairo', 'Noto Sans JP', 'sans-serif'],
+                        'raj': ['Rajdhani', 'Teko', 'sans-serif'],
+                        'orbitron': ['Orbitron', 'Zen Dots', 'sans-serif'],
+                        'mono': ['Share Tech Mono', 'monospace'],
+                        'anime': ['Black Ops One', 'Orbitron', 'sans-serif'],
+                        'jp': ['Noto Sans JP', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ========== CORE THEME VARIABLES ========== */
+        :root {
+            --bg-primary: #02040a;
+            --bg-panel: rgba(5, 10, 25, 0.9);
+            --bg-glass: rgba(5, 15, 35, 0.6);
+            --cyan: #00f0ff;
+            --cyan-glow: rgba(0, 240, 255, 0.5);
+            --purple: #9d4edd;
+            --purple-glow: rgba(157, 78, 221, 0.4);
+            --border: rgba(0, 240, 255, 0.25);
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gold: #ffd700;
+            --gold-glow: rgba(255, 215, 0, 0.4);
+            --system-blue: #1a3a5c;
+            --system-blue-glow: rgba(26, 58, 92, 0.6);
+            
+            /* Glowing text effect */
+            --glow-cyan: 0 0 5px var(--cyan-glow), 0 0 10px var(--cyan-glow), 0 0 20px var(--cyan-glow);
+            --glow-purple: 0 0 5px var(--purple-glow), 0 0 10px var(--purple-glow), 0 0 20px var(--purple-glow);
+            --glow-gold: 0 0 5px var(--gold-glow), 0 0 10px var(--gold-glow), 0 0 20px var(--gold-glow);
+            --glow-red: 0 0 5px rgba(239, 68, 68, 0.5), 0 0 10px rgba(239, 68, 68, 0.3), 0 0 20px rgba(239, 68, 68, 0.2);
+        }
+
+        /* ========== CRIMSON MODE (Level 1000+) ========== */
+        .crimson-mode {
+            --cyan: #ff1a1a !important;
+            --cyan-glow: rgba(255, 26, 26, 0.5) !important;
+            --purple: #ff4d4d !important;
+            --purple-glow: rgba(255, 77, 77, 0.4) !important;
+            --border: rgba(255, 26, 26, 0.25) !important;
+            --gold: #ffffff !important;
+            --gold-glow: rgba(255, 255, 255, 0.4) !important;
+            --system-blue: #3a1a1a !important;
+            --system-blue-glow: rgba(92, 26, 26, 0.6) !important;
+            --glow-cyan: 0 0 5px rgba(255, 26, 26, 0.5), 0 0 10px rgba(255, 26, 26, 0.5), 0 0 20px rgba(255, 26, 26, 0.5) !important;
+            --glow-purple: 0 0 5px rgba(255, 77, 77, 0.4), 0 0 10px rgba(255, 77, 77, 0.4), 0 0 20px rgba(255, 77, 77, 0.4) !important;
+            --glow-gold: 0 0 5px rgba(255, 255, 255, 0.4), 0 0 10px rgba(255, 255, 255, 0.4), 0 0 20px rgba(255, 255, 255, 0.4) !important;
+        }
+
+        .light-mode {
+            --bg-primary: #f0f4f8;
+            --bg-panel: rgba(255, 255, 255, 0.95);
+            --bg-glass: rgba(255, 255, 255, 0.7);
+            --cyan: #0284c7;
+            --cyan-glow: rgba(2, 132, 199, 0.3);
+            --purple: #7c3aed;
+            --purple-glow: rgba(124, 58, 237, 0.3);
+            --border: rgba(2, 132, 199, 0.25);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+        }
+
+        .light-mode.crimson-mode {
+            --cyan: #cc0000 !important;
+            --cyan-glow: rgba(204, 0, 0, 0.4) !important;
+            --purple: #ff3333 !important;
+            --purple-glow: rgba(255, 51, 51, 0.3) !important;
+            --border: rgba(204, 0, 0, 0.25) !important;
+            --gold: #1a1a1a !important;
+            --gold-glow: rgba(0, 0, 0, 0.3) !important;
+            --bg-primary: #faf0f0 !important;
+            --bg-panel: rgba(255, 245, 245, 0.95) !important;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Cairo', 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background-color 0.5s, color 0.5s;
+        }
+
+        /* ========== GLOWING TEXT SYSTEM ========== */
+        .glow-text-cyan {
+            color: var(--cyan);
+            text-shadow: var(--glow-cyan);
+        }
+        .glow-text-purple {
+            color: var(--purple);
+            text-shadow: var(--glow-purple);
+        }
+        .glow-text-gold {
+            color: var(--gold);
+            text-shadow: var(--glow-gold);
+        }
+        .glow-text-red {
+            color: #ff1a1a;
+            text-shadow: var(--glow-red);
+        }
+        
+        /* Universal glowing text for all levels */
+        .neon-text {
+            color: var(--cyan);
+            text-shadow: 0 0 5px var(--cyan-glow), 0 0 10px var(--cyan-glow), 0 0 20px var(--cyan-glow), 0 0 40px var(--cyan-glow);
+        }
+        .neon-purple {
+            color: var(--purple);
+            text-shadow: 0 0 5px var(--purple-glow), 0 0 10px var(--purple-glow), 0 0 20px var(--purple-glow);
+        }
+        .neon-gold {
+            color: var(--gold);
+            text-shadow: 0 0 5px var(--gold-glow), 0 0 10px var(--gold-glow), 0 0 20px var(--gold-glow);
+        }
+
+        /* ========== BACKGROUND EFFECTS ========== */
+        .bg-grid {
+            position: fixed; inset: 0;
+            background-image: 
+                linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 60px 60px;
+            opacity: 0.04;
+            z-index: -3;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: fixed;
+            width: 2px; height: 2px;
+            background: var(--cyan);
+            border-radius: 50%;
+            opacity: 0.15;
+            animation: floatUp 25s infinite linear;
+            pointer-events: none;
+            z-index: -2;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10% { opacity: 0.2; }
+            90% { opacity: 0.2; }
+            100% { transform: translateY(-10vh) translateX(30px); opacity: 0; }
+        }
+
+        /* Magic Circles */
+        .magic-container {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px; height: 600px;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.04;
+        }
+        .magic-circle {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            border: 1px solid var(--cyan);
+        }
+        .magic-circle:nth-child(1) { width: 100%; height: 100%; border-style: dashed; animation: rotateCW 80s linear infinite; }
+        .magic-circle:nth-child(2) { width: 70%; height: 70%; border: 1px solid var(--purple); animation: rotateCCW 60s linear infinite; }
+        .magic-circle:nth-child(3) { width: 40%; height: 40%; border-style: dotted; animation: rotateCW 40s linear infinite; }
+
+        @keyframes rotateCW { 0% { transform: translate(-50%, -50%) rotate(0deg); } 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+        @keyframes rotateCCW { 0% { transform: translate(-50%, -50%) rotate(0deg); } 100% { transform: translate(-50%, -50%) rotate(-360deg); } }
+
+        /* ========== SYSTEM PANEL (Anime Style) ========== */
+        .system-panel {
+            background: linear-gradient(135deg, rgba(10, 25, 50, 0.95), rgba(5, 15, 30, 0.98));
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            box-shadow: 
+                0 0 20px rgba(0, 240, 255, 0.1),
+                inset 0 0 30px rgba(0, 240, 255, 0.03);
+            position: relative;
+            overflow: hidden;
+        }
+        .system-panel::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+            opacity: 0.6;
+        }
+        .system-panel::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+            opacity: 0.3;
+        }
+
+        .system-panel-gold {
+            border-color: rgba(255, 215, 0, 0.4);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.1), inset 0 0 30px rgba(255, 215, 0, 0.03);
+        }
+        .system-panel-gold::before { background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+
+        .system-panel-red {
+            border-color: rgba(239, 68, 68, 0.4);
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.1), inset 0 0 30px rgba(239, 68, 68, 0.03);
+        }
+        .system-panel-red::before { background: linear-gradient(90deg, transparent, var(--danger), transparent); }
+
+        /* ========== GLASS PANEL ========== */
+        .sl-panel {
+            background: var(--bg-panel);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.08);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .sl-panel::before, .sl-panel::after {
+            content: ''; position: absolute; width: 10px; height: 10px;
+            border: 2px solid var(--cyan); pointer-events: none;
+            transition: border-color 0.5s;
+        }
+        .sl-panel::before { top: -1px; left: -1px; border-bottom: none; border-right: none; }
+        .sl-panel::after { bottom: -1px; right: -1px; border-top: none; border-left: none; }
+
+        /* ========== XP BAR ========== */
+        .xp-container {
+            clip-path: polygon(0 0, 100% 0, 98% 100%, 2% 100%);
+            background: rgba(0,0,0,0.5);
+            border: 1px solid var(--cyan);
+            height: 12px;
+            overflow: hidden;
+        }
+        .xp-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--cyan), var(--purple));
+            box-shadow: 0 0 10px var(--cyan), 0 0 20px var(--cyan);
+            transition: width 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* ========== BUTTONS ========== */
+        .sl-btn {
+            background: linear-gradient(135deg, rgba(0,240,255,0.08), rgba(157,78,221,0.08));
+            border: 1px solid var(--cyan);
+            color: var(--cyan);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Rajdhani', 'Teko', sans-serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 0 0 5px var(--cyan-glow);
+        }
+        .sl-btn:hover {
+            box-shadow: 0 0 20px var(--cyan-glow), 0 0 40px var(--cyan-glow);
+            background: rgba(0,240,255,0.15);
+            transform: translateY(-1px);
+            text-shadow: 0 0 10px var(--cyan-glow), 0 0 20px var(--cyan-glow);
+        }
+        .sl-btn:active { transform: scale(0.98); }
+
+        .sl-btn-gold {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: linear-gradient(135deg, rgba(255,215,0,0.08), rgba(255,215,0,0.03));
+            text-shadow: 0 0 5px var(--gold-glow);
+        }
+        .sl-btn-gold:hover { 
+            box-shadow: 0 0 20px var(--gold-glow), 0 0 40px var(--gold-glow); 
+            background: rgba(255,215,0,0.15); 
+            text-shadow: 0 0 10px var(--gold-glow), 0 0 20px var(--gold-glow);
+        }
+
+        .sl-btn-danger {
+            border-color: var(--danger);
+            color: #fca5a5;
+            background: linear-gradient(135deg, rgba(239,68,68,0.08), rgba(239,68,68,0.03));
+            text-shadow: 0 0 5px rgba(239, 68, 68, 0.3);
+        }
+        .sl-btn-danger:hover { 
+            box-shadow: 0 0 20px rgba(239,68,68,0.3), 0 0 40px rgba(239,68,68,0.2); 
+        }
+
+        /* ========== TASK CARDS ========== */
+        .task-card {
+            border-right: 3px solid var(--cyan);
+            background: linear-gradient(90deg, rgba(0,240,255,0.03) 0%, transparent 100%);
+            transition: all 0.3s ease;
+        }
+        .task-card:hover { 
+            transform: translateX(-3px); 
+            background: linear-gradient(90deg, rgba(0,240,255,0.06) 0%, transparent 100%); 
+            box-shadow: 0 0 15px var(--cyan-glow);
+        }
+        .task-card.completed { opacity: 0.4; filter: grayscale(0.8); border-color: #475569; }
+        .task-card.boss-task, .task-card.boss-task-epic { 
+            border-color: var(--danger); 
+            background: linear-gradient(90deg, rgba(239,68,68,0.05) 0%, transparent 100%); 
+        }
+        .task-card.boss-task:hover, .task-card.boss-task-epic:hover {
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+        }
+
+        /* ========== STATS ========== */
+        .stat-card {
+            background: rgba(0,240,255,0.03);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .stat-card:hover {
+            background: rgba(0,240,255,0.08);
+            transform: scale(1.03);
+            box-shadow: 0 0 15px var(--cyan-glow), 0 0 30px var(--cyan-glow);
+        }
+        .stat-card .stat-val { 
+            font-family: 'Rajdhani', 'Teko', sans-serif; 
+            font-size: 1.5rem; 
+            font-weight: 700; 
+            color: var(--cyan);
+            text-shadow: 0 0 10px var(--cyan-glow);
+        }
+
+        /* ========== TIMER ========== */
+        .timer-display { 
+            font-family: 'Rajdhani', 'Teko', sans-serif; 
+            font-variant-numeric: tabular-nums;
+            text-shadow: 0 0 10px var(--cyan-glow);
+        }
+
+        /* ========== ALARM ========== */
+        @keyframes alarmPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+            50% { box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); }
+        }
+        .alarm-ringing { 
+            animation: alarmPulse 1.5s infinite; 
+            border-color: var(--danger) !important; 
+        }
+
+        /* ========== TOAST ========== */
+        .toast-container {
+            position: fixed; top: 20px; left: 20px;
+            z-index: 9999;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .toast {
+            background: var(--bg-panel);
+            border: 1px solid var(--cyan);
+            border-radius: 12px;
+            padding: 14px 20px;
+            color: var(--cyan);
+            backdrop-filter: blur(10px);
+            transform: translateX(-120%);
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex; align-items: center; gap: 10px;
+            max-width: 350px;
+            font-family: 'Rajdhani', 'Teko', sans-serif;
+            text-shadow: 0 0 5px var(--cyan-glow);
+            box-shadow: 0 0 15px var(--cyan-glow);
+        }
+        .toast.show { transform: translateX(0); }
+
+        /* ========== MODAL ========== */
+        .modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(2,4,10,0.97);
+            backdrop-filter: blur(16px);
+            z-index: 1000;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: all; }
+        .modal-content {
+            background: linear-gradient(135deg, rgba(10, 25, 50, 0.98), rgba(5, 15, 30, 0.99));
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 600px; width: 90%;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 40px var(--cyan-glow);
+        }
+        .modal-overlay.active .modal-content { transform: scale(1) translateY(0); }
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+        }
+
+        /* ========== LEVEL UP BURST ========== */
+        .level-burst {
+            position: fixed; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem; font-weight: 900;
+            color: var(--cyan);
+            text-shadow: 0 0 30px var(--cyan-glow), 0 0 60px var(--cyan-glow), 0 0 90px var(--cyan-glow);
+            z-index: 10001;
+            pointer-events: none;
+            opacity: 0;
+            animation: burstAnim 2s ease-out forwards;
+            font-family: 'Rajdhani', 'Teko', sans-serif;
+        }
+        @keyframes burstAnim {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            20% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(1.5) translateY(-50px); }
+        }
+
+        /* ========== LOGIN SYSTEM ========== */
+        .login-system-bg {
+            background: linear-gradient(135deg, #0a1f3d 0%, #051020 50%, #02040a 100%);
+        }
+        .login-title {
+            font-family: 'Orbitron', 'Zen Dots', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--cyan), var(--purple));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px var(--cyan-glow);
+            filter: drop-shadow(0 0 10px var(--cyan-glow));
+        }
+        .system-label {
+            font-family: 'Rajdhani', 'Teko', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--cyan);
+            margin-bottom: 0.5rem;
+            display: block;
+            text-shadow: 0 0 5px var(--cyan-glow);
+        }
+
+        /* ========== AVATAR ========== */
+        .avatar-upload {
+            width: 120px; height: 120px;
+            border-radius: 50%;
+            border: 2px dashed var(--cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            background: rgba(0,240,255,0.05);
+        }
+        .avatar-upload:hover {
+            border-color: var(--purple);
+            box-shadow: 0 0 25px var(--cyan-glow), 0 0 50px var(--cyan-glow);
+            transform: scale(1.05);
+        }
+        .avatar-upload img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes systemPop {
+            0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-system { animation: systemPop 0.5s ease forwards; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in-up { animation: fadeInUp 0.6s ease forwards; }
+
+        /* ========== SCROLLBAR ========== */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 3px; }
+
+        /* ========== CHARTER EFFECTS ========== */
+        .charter-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .charter-section.visible { opacity: 1; transform: translateY(0); }
+
+        .charter-title {
+            font-family: 'Orbitron', 'Zen Dots', sans-serif;
+            position: relative;
+            display: inline-block;
+        }
+        .charter-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px; right: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--cyan), var(--purple));
+            transition: width 1.5s ease;
+            box-shadow: 0 0 10px var(--cyan-glow);
+        }
+        .charter-section.visible .charter-title::after { width: 100%; }
+
+        .charter-table-row {
+            opacity: 0;
+            transform: translateX(-15px);
+            transition: all 0.4s ease;
+        }
+        .charter-section.visible .charter-table-row { opacity: 1; transform: translateX(0); }
+
+        .hologram-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 240, 255, 0.02) 50%, transparent 100%);
+            background-size: 100% 4px;
+            pointer-events: none;
+            animation: hologramScan 10s linear infinite;
+            z-index: 1;
+        }
+        @keyframes hologramScan {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 100%; }
+        }
+
+        .rune-border { position: relative; }
+        .rune-border::before {
+            content: '◈ ◈';
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--bg-primary);
+            padding: 0 10px;
+            color: var(--cyan);
+            font-size: 10px;
+            letter-spacing: 5px;
+            opacity: 0.6;
+            text-shadow: 0 0 5px var(--cyan-glow);
+        }
+
+        .glow-text { 
+            animation: glowPulse 3s ease-in-out infinite alternate; 
+        }
+        @keyframes glowPulse {
+            from { text-shadow: 0 0 5px var(--cyan-glow), 0 0 10px var(--cyan-glow); }
+            to { text-shadow: 0 0 15px var(--cyan-glow), 0 0 30px var(--cyan-glow), 0 0 45px var(--cyan-glow); }
+        }
+
+        /* ========== INVENTORY & STORE ========== */
+        .inv-item { transition: all 0.3s ease; cursor: pointer; }
+        .inv-item:hover { 
+            transform: translateY(-3px) scale(1.02); 
+            box-shadow: 0 0 15px var(--cyan-glow), 0 0 30px var(--cyan-glow); 
+        }
+        .inv-item.equipped { 
+            border-color: var(--gold); 
+            box-shadow: 0 0 10px var(--gold-glow), 0 0 20px var(--gold-glow); 
+        }
+        .store-item { transition: all 0.3s ease; cursor: pointer; }
+        .store-item:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.15), 0 0 30px rgba(0, 240, 255, 0.1); 
+        }
+
+        /* ========== DUNGEON CARD ========== */
+        .dungeon-card {
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .dungeon-card::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(239,68,68,0.08) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .dungeon-card:hover::before { opacity: 1; }
+        .dungeon-card:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 0 20px rgba(239,68,68,0.15), 0 0 40px rgba(239,68,68,0.1); 
+            border-color: var(--danger); 
+        }
+
+        /* ========== DASHBOARD ========== */
+        .dashboard-card {
+            background: linear-gradient(135deg, rgba(0,240,255,0.05), rgba(157,78,221,0.03));
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .dashboard-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+            opacity: 0.5;
+        }
+        .dashboard-card:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.1), 0 0 40px rgba(0, 240, 255, 0.05); 
+        }
+
+        /* ========== WEEKLY TABLE ========== */
+        .weekly-table th {
+            background: rgba(0, 240, 255, 0.05);
+            color: var(--cyan);
+            font-family: 'Orbitron', 'Zen Dots', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            padding: 12px 8px;
+            border-bottom: 2px solid var(--cyan);
+            text-shadow: 0 0 5px var(--cyan-glow);
+        }
+        .weekly-table td {
+            padding: 10px 8px;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+            font-size: 0.85rem;
+        }
+        .weekly-table tr:hover td { background: rgba(0, 240, 255, 0.03); }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .main-grid { grid-template-columns: 1fr !important; }
+            .magic-container { width: 400px; height: 400px; }
+        }
+        @media (max-width: 640px) {
+            .magic-container { width: 250px; height: 250px; opacity: 0.03; }
+        }
+
+        /* ========== SCAN LINE ========== */
+        .scan-line {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+            opacity: 0.08;
+            animation: scan 12s linear infinite;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        @keyframes scan { 0% { top: -2px; } 100% { top: 100vh; } }
+
+        /* ========== LIFE PROTECTION ========== */
+        .life-alert {
+            animation: lifePulse 1s ease-in-out infinite alternate;
+        }
+        @keyframes lifePulse {
+            from { box-shadow: 0 0 5px rgba(239,68,68,0.3); }
+            to { box-shadow: 0 0 15px rgba(239,68,68,0.5), 0 0 30px rgba(239,68,68,0.3); }
+        }
+
+        /* ========== ANIME-STYLE LEVEL BADGE ========== */
+        .level-badge-anime {
+            font-family: 'Black Ops One', 'Orbitron', sans-serif;
+            background: linear-gradient(135deg, var(--cyan), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+            filter: drop-shadow(0 0 8px var(--cyan-glow));
+        }
+
+        /* ========== DIFFICULTY WARNING MODAL ========== */
+        .difficulty-modal {
+            background: linear-gradient(135deg, rgba(20, 0, 0, 0.98), rgba(10, 0, 0, 0.99));
+            border: 2px solid #ff1a1a;
+            box-shadow: 0 0 40px rgba(255, 26, 26, 0.3), 0 0 80px rgba(255, 26, 26, 0.1);
+        }
+        .difficulty-modal::before {
+            background: linear-gradient(90deg, transparent, #ff1a1a, transparent);
+        }
+        .difficulty-title {
+            font-family: 'Black Ops One', 'Orbitron', sans-serif;
+            color: #ff1a1a;
+            text-shadow: 0 0 20px rgba(255, 26, 26, 0.5), 0 0 40px rgba(255, 26, 26, 0.3);
+            font-size: 2.5rem;
+            text-align: center;
+        }
+        .difficulty-text {
+            color: #ff6666;
+            text-shadow: 0 0 10px rgba(255, 102, 102, 0.3);
+        }
+
+        /* ========== MOTIVATIONAL QUOTE SYSTEM ========== */
+        .motivational-quote-anime {
+            font-family: 'Cairo', 'Noto Sans JP', sans-serif;
+            font-weight: 700;
+            line-height: 1.8;
+            position: relative;
+        }
+        .motivational-quote-anime::before {
+            content: '"';
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            color: var(--cyan);
+            opacity: 0.3;
+            position: absolute;
+            top: -20px;
+            right: -10px;
+            text-shadow: 0 0 20px var(--cyan-glow);
+        }
+
+        /* ========== RANK DISPLAY ========== */
+        .rank-display {
+            font-family: 'Black Ops One', 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+
+        /* ========== NAV BUTTONS ENHANCED ========== */
+        .nav-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        .nav-btn:hover::before {
+            left: 100%;
+        }
+
+        /* ========== SYSTEM NOTIFICATION STYLE ========== */
+        .system-notification {
+            font-family: 'Rajdhani', 'Teko', sans-serif;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ========== ENHANCED GLOW FOR ALL TEXT ========== */
+        h1, h2, h3, h4, h5, h6 {
+            text-shadow: 0 0 2px rgba(0, 240, 255, 0.1);
+        }
+        
+        .font-raj, .font-orbitron, .font-anime {
+            text-shadow: 0 0 5px var(--cyan-glow);
+        }
+
+        /* ========== CRIMSON LEVEL 1000+ SPECIFIC ========== */
+        .crimson-mode .system-panel {
+            border-color: rgba(255, 26, 26, 0.3);
+            box-shadow: 0 0 20px rgba(255, 26, 26, 0.1), inset 0 0 30px rgba(255, 26, 26, 0.03);
+        }
+        .crimson-mode .system-panel::before {
+            background: linear-gradient(90deg, transparent, #ff1a1a, transparent);
+        }
+        .crimson-mode .sl-btn {
+            border-color: #ff1a1a;
+            color: #ff1a1a;
+            text-shadow: 0 0 5px rgba(255, 26, 26, 0.5);
+        }
+        .crimson-mode .neon-text {
+            color: #ff1a1a;
+            text-shadow: 0 0 10px rgba(255, 26, 26, 0.5), 0 0 20px rgba(255, 26, 26, 0.5), 0 0 40px rgba(255, 26, 26, 0.3);
+        }
+        .crimson-mode .magic-circle {
+            border-color: #ff1a1a;
+        }
+        .crimson-mode .bg-grid {
+            background-image: 
+                linear-gradient(rgba(255, 26, 26, 0.25) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 26, 26, 0.25) 1px, transparent 1px);
+        }
+
+        /* ========== DUNGEON LOCK SYSTEM ========== */
+        .dungeon-lock-overlay {
+            position: fixed; inset: 0; z-index: 9998;
+            background: rgba(60, 0, 0, 0.92);
+            backdrop-filter: blur(12px);
+            display: none; flex-direction: column;
+            align-items: center; justify-content: center;
+            animation: dungeonPulse 1.5s infinite;
+        }
+        .dungeon-lock-overlay.active { display: flex; }
+        @keyframes dungeonPulse {
+            0%, 100% { box-shadow: inset 0 0 80px rgba(255,0,0,0.3); }
+            50% { box-shadow: inset 0 0 200px rgba(255,0,0,0.7); }
+        }
+        .dungeon-lock-warning {
+            font-family: 'Black Ops One', 'Orbitron', sans-serif;
+            font-size: 3rem; color: #ff1a1a;
+            text-shadow: 0 0 40px rgba(255,0,0,0.9), 0 0 80px rgba(255,0,0,0.5);
+            animation: shake 0.4s infinite;
+            text-align: center;
+        }
+        .dungeon-lock-sub {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.2rem; color: #ff6666;
+            margin-top: 1rem; text-align: center;
+            text-shadow: 0 0 10px rgba(255,0,0,0.5);
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-12px); }
+            75% { transform: translateX(12px); }
+        }
+        .dungeon-lock-active {
+            border-color: #ff1a1a !important;
+            box-shadow: 0 0 20px rgba(255,26,26,0.4), inset 0 0 20px rgba(255,26,26,0.1) !important;
+            animation: dungeonBorderPulse 2s infinite;
+        }
+        @keyframes dungeonBorderPulse {
+            0%, 100% { border-color: rgba(255,26,26,0.4); }
+            50% { border-color: rgba(255,26,26,1); }
+        }
+
+        /* ========== BOSS EPIC SYSTEM ========== */
+        .boss-epic-modal {
+            background: linear-gradient(135deg, rgba(40,0,0,0.98), rgba(20,0,0,0.99)) !important;
+            border: 2px solid #ff1a1a !important;
+            box-shadow: 0 0 60px rgba(255,26,26,0.4), 0 0 120px rgba(255,26,26,0.2) !important;
+        }
+        .boss-epic-modal::before {
+            background: linear-gradient(90deg, transparent, #ff1a1a, #ffd700, #ff1a1a, transparent) !important;
+            animation: epicGlow 2s infinite;
+        }
+        @keyframes epicGlow {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+        .boss-task-epic {
+            animation: bossPulse 1.2s infinite alternate;
+            border: 2px solid #ff1a1a !important;
+            background: linear-gradient(90deg, rgba(255,26,26,0.08) 0%, transparent 100%) !important;
+        }
+        @keyframes bossPulse {
+            from { box-shadow: 0 0 10px rgba(255,26,26,0.3), inset 0 0 10px rgba(255,26,26,0.05); }
+            to { box-shadow: 0 0 40px rgba(255,26,26,0.8), 0 0 80px rgba(255,26,26,0.4), inset 0 0 30px rgba(255,26,26,0.15); }
+        }
+        .boss-slash {
+            position: fixed; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,26,26,0.3), transparent);
+            z-index: 9997; pointer-events: none;
+            animation: slashAnim 0.8s ease-out forwards;
+        }
+        @keyframes slashAnim {
+            0% { left: -100%; opacity: 0; }
+            50% { opacity: 1; }
+            100% { left: 200%; opacity: 0; }
+        }
+
+        /* ========== SOVEREIGN STATS CHART ========== */
+        .stats-canvas-container {
+            position: relative; width: 100%; height: 320px;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .stats-canvas-container canvas {
+            width: 100%; height: 100%;
+        }
+        .chart-legend {
+            display: flex; justify-content: center; gap: 1.5rem; margin-top: 0.5rem;
+        }
+        .chart-legend-item {
+            display: flex; align-items: center; gap: 0.5rem;
+            font-size: 0.75rem; font-family: 'Rajdhani', sans-serif;
+        }
+        .chart-legend-dot {
+            width: 10px; height: 10px; border-radius: 2px;
+            box-shadow: 0 0 8px currentColor;
+        }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<base target="_blank">
+</head>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<body class="font-cairo antialiased">
+    <!-- Background Effects - Very Subtle -->
+    <div class="bg-grid"></div>
+    <div id="particles"></div>
+
+    <!-- Magic Circles -->
+    <div class="magic-container">
+        <div class="magic-circle"></div>
+        <div class="magic-circle"></div>
+        <div class="magic-circle"></div>
+    </div>
+
+    <div class="scan-line"></div>
+    <div class="toast-container" id="toastContainer"></div>
+    <div id="levelBurst" class="level-burst" style="display:none;">LEVEL UP!</div>
+
+    <!-- ==================== DIFFICULTY WARNING MODAL (Every 50 Levels) ==================== -->
+    <div id="difficultyModal" class="modal-overlay">
+        <div class="modal-content difficulty-modal" style="max-width: 500px;">
+            <div class="text-center">
+                <div class="font-raj text-[#ff1a1a] tracking-[0.5em] mb-2 font-bold text-sm system-notification">⚠ SYSTEM WARNING ⚠</div>
+                <h2 class="difficulty-title mb-4">
+                    <i class="fas fa-exclamation-triangle mr-2"></i> DIFFICULTY SPIKE
+                </h2>
+                <div class="difficulty-text font-bold mb-4 text-lg" id="difficultyLevelText">
+                    LEVEL 50 REACHED
+                </div>
+                <div class="bg-black/50 border-l-4 border-[#ff1a1a] p-4 text-right mb-6 rounded-lg">
+                    <p id="difficultyMessage" class="text-[#ff6666] text-base leading-relaxed font-bold">
+                        تحذير: صعوبة النظام تزداد. التحديات أصبحت أقوى. هل أنت مستعد؟
+                    </p>
+                    <p class="text-[#ff9999] text-sm mt-2 italic" id="difficultySubMessage">
+                        Warning: System difficulty increasing. Challenges are getting stronger. Are you ready?
+                    </p>
+                </div>
+                <div class="grid grid-cols-3 gap-2 mb-4 text-xs">
+                    <div class="bg-red-900/20 border border-red-500/30 p-2 rounded">
+                        <div class="text-red-400 font-bold">XP REQUIRED</div>
+                        <div class="text-white font-raj text-lg" id="difficultyXp">↑ 150%</div>
+                    </div>
+                    <div class="bg-red-900/20 border border-red-500/30 p-2 rounded">
+                        <div class="text-red-400 font-bold">BOSS POWER</div>
+                        <div class="text-white font-raj text-lg" id="difficultyBoss">↑ 200%</div>
+                    </div>
+                    <div class="bg-red-900/20 border border-red-500/30 p-2 rounded">
+                        <div class="text-red-400 font-bold">REWARDS</div>
+                        <div class="text-white font-raj text-lg" id="difficultyReward">↑ 125%</div>
+                    </div>
+                </div>
+                <button onclick="Difficulty.hide()" class="sl-btn text-white font-black py-3 px-12 text-base tracking-widest uppercase font-raj border-2 border-[#ff1a1a] rounded-lg hover:bg-red-500/20" style="color: #ff1a1a; border-color: #ff1a1a;">
+                    <span>ACCEPT CHALLENGE</span> (قبول التحدي)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== LOGIN / ONBOARDING MODAL ==================== -->
+    <div id="loginModal" class="modal-overlay active flex items-center justify-center p-4 fixed inset-0 bg-black/60 backdrop-blur-sm z-50">
+        <div class="modal-content w-full max-w-[320px] max-h-[85vh] flex flex-col overflow-hidden bg-[#0d1117] border border-[var(--border)] rounded-xl shadow-2xl p-4 transition-all duration-300">
+            
+            <!-- Header -->
+            <div class="text-center mb-3 flex-shrink-0">
+                <div class="w-9 h-9 mx-auto mb-1.5 rounded-full bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center shadow-[0_0_15px_var(--cyan-glow)]">
+                    <i class="fas fa-fingerprint text-white text-sm"></i>
+                </div>
+                <h1 class="login-title text-sm tracking-wider font-bold">SYSTEM ACCESS</h1>
+                <p class="text-[10px] text-[var(--text-secondary)] opacity-80">أدخل بياناتك لتفعيل النظام / Enter Data</p>
+            </div>
+
+            <!-- Avatar Upload -->
+            <div class="flex justify-center mb-3 flex-shrink-0">
+                <div class="avatar-upload scale-75 transform origin-center cursor-pointer border border-dashed border-[var(--cyan)]/50 rounded-lg p-2 hover:bg-[var(--cyan)]/5" onclick="document.getElementById('avatarInput').click()" id="avatarPreview">
+                    <div class="placeholder flex flex-col items-center text-[var(--cyan)]">
+                        <i class="fas fa-camera text-base mb-0.5"></i>
+                        <span class="text-[9px] font-bold" data-i18n="addPhoto">إضافة صورة</span>
+                    </div>
+                </div>
+                <input type="file" id="avatarInput" accept="image/*" class="hidden" onchange="Login.handleAvatar(event)">
+            </div>
+
+            <!-- Language Tabs -->
+            <div class="flex border-b border-[var(--border)] mb-3 bg-black/20 rounded-t-lg p-0.5 flex-shrink-0">
+                <button onclick="switchTab('ar')" id="tabBtnAr" class="flex-1 py-1 text-xs font-bold rounded-md transition-all text-[var(--cyan)] bg-[var(--cyan)]/10 border border-[var(--cyan)]/20">
+                    العربية
+                </button>
+                <button onclick="switchTab('en')" id="tabBtnEn" class="flex-1 py-1 text-xs font-bold rounded-md transition-all text-[var(--text-secondary)] hover:text-[var(--purple)]">
+                    English
+                </button>
+            </div>
+
+            <!-- Input Forms -->
+            <div class="flex-1 overflow-y-auto pr-0.5 space-y-3 custom-scrollbar" style="scrollbar-width: thin;">
+                
+                <!-- Arabic Fields -->
+                <div id="arabicFields" class="space-y-2.5 block">
+                    <div>
+                        <label class="system-label text-[11px] mb-1 block text-right">
+                            <span data-i18n="playerNameAr">اسم اللاعب (العربية)</span>
+                        </label>
+                        <input type="text" id="loginNameAr" class="w-full bg-black/40 border border-[var(--border)] rounded-lg p-2 text-[var(--text-primary)] text-xs text-center outline-none focus:border-[var(--cyan)] focus:shadow-[0_0_8px_var(--cyan-glow)] transition-all" placeholder="محمد...">
+                    </div>
+                    <div>
+                        <label class="system-label text-[11px] mb-1 block text-right">
+                            <span data-i18n="playerTitleAr">اللقب (العربية)</span>
+                        </label>
+                        <input type="text" id="loginTitleAr" class="w-full bg-black/40 border border-[var(--border)] rounded-lg p-2 text-[var(--text-primary)] text-xs text-center outline-none focus:border-[var(--cyan)] focus:shadow-[0_0_8px_var(--cyan-glow)] transition-all" placeholder="عاهل الظلال...">
+                    </div>
+                </div>
+                
+                <!-- English Fields -->
+                <div id="englishFields" class="space-y-2.5 hidden">
+                    <div>
+                        <label class="system-label text-[11px] mb-1 block text-left">
+                            <span data-i18n="playerNameEn">Player Name (English)</span>
+                        </label>
+                        <input type="text" id="loginNameEn" class="w-full bg-black/40 border border-[var(--border)] rounded-lg p-2 text-[var(--text-primary)] text-xs text-center outline-none focus:border-[var(--purple)] focus:shadow-[0_0_8px_var(--purple-glow)] transition-all" placeholder="MOHAMED...">
+                    </div>
+                    <div>
+                        <label class="system-label text-[11px] mb-1 block text-left">
+                            <span data-i18n="playerTitleEn">Title (English)</span>
+                        </label>
+                        <input type="text" id="loginTitleEn" class="w-full bg-black/40 border border-[var(--border)] rounded-lg p-2 text-[var(--text-primary)] text-xs text-center outline-none focus:border-[var(--purple)] focus:shadow-[0_0_8px_var(--purple-glow)] transition-all" placeholder="Shadow Monarch...">
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Action Button -->
+            <div class="mt-3 pt-2 border-t border-[var(--border)]/50 flex-shrink-0">
+                <button onclick="Login.submit()" class="w-full sl-btn py-2 rounded-lg text-xs font-black uppercase tracking-wider flex items-center justify-center gap-1.5 bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white shadow-lg">
+                    <i class="fas fa-power-off text-[10px]"></i>
+                    <span data-i18n="activateSystem">تفعيل النظام</span>
+                    <span class="text-[9px] opacity-70 normal-case">/ Activate</span>
+                </button>
+
+                <p class="text-center text-[8px] text-[var(--text-secondary)] mt-2 opacity-50" data-i18n="loginFooter">
+                    البيانات تُحفظ محلياً | Data saved locally
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ==================== MAIN APP ==================== -->
+    <div id="mainApp" class="hidden">
+        <!-- Header -->
+        <header class="sticky top-0 z-50 border-b border-[var(--border)] backdrop-blur-xl bg-[var(--bg-primary)]/90 transition-colors duration-500">
+            <div class="max-w-[1600px] mx-auto px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center shadow-[0_0_15px_var(--cyan-glow)]">
+                        <i class="fas fa-crown text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-black tracking-tight neon-text font-raj">SOLO LEVELING</h1>
+                        <p class="text-[10px] text-[var(--text-secondary)] uppercase tracking-widest" data-i18n="systemSubtitle">نظام العاهل المتكامل</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <!-- Gold Display -->
+                    <div class="hidden md:flex items-center gap-2 system-panel system-panel-gold px-3 py-1.5 rounded-lg">
+                        <i class="fas fa-coins text-[var(--gold)] text-sm"></i>
+                        <div class="text-sm font-bold text-[var(--gold)] timer-display" id="goldDisplay">0</div>
+                        <div class="text-[9px] text-[var(--text-secondary)] uppercase font-raj">GOLD</div>
+                    </div>
+
+                    <!-- Level Display -->
+                    <div class="hidden md:flex items-center gap-2 system-panel px-3 py-1.5 rounded-lg">
+                        <i class="fas fa-level-up-alt text-[var(--cyan)] text-sm"></i>
+                        <div class="text-sm font-bold text-[var(--cyan)] timer-display" id="headerLevel">Lv. 1</div>
+                        <div class="text-[9px] text-[var(--text-secondary)] uppercase font-raj">LEVEL</div>
+                    </div>
+
+                    <!-- Clock -->
+                    <div class="hidden md:flex items-center gap-2 system-panel px-3 py-1.5 rounded-lg">
+                        <i class="fas fa-clock text-[var(--cyan)] text-sm"></i>
+                        <div class="timer-display text-lg font-bold text-[var(--text-primary)]" id="mainClock">00:00:00</div>
+                        <div class="text-[10px] text-[var(--text-secondary)]" id="mainDate">--/--/----</div>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="flex items-center gap-2">
+                        <button onclick="App.toggleLang()" class="sl-btn w-9 h-9 flex items-center justify-center rounded-lg text-xs" title="Language">
+                            <span id="langBtn" class="font-bold">EN</span>
+                        </button>
+                        <button onclick="App.toggleTheme()" class="sl-btn w-9 h-9 flex items-center justify-center rounded-lg" title="Theme">
+                            <i class="fas fa-moon" id="themeIcon"></i>
+                        </button>
+                        <button onclick="App.toggleSound()" class="sl-btn w-9 h-9 flex items-center justify-center rounded-lg" title="Sound">
+                            <i class="fas fa-volume-up" id="soundIcon"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="max-w-[1600px] mx-auto p-4 md:p-6 grid grid-cols-1 xl:grid-cols-12 gap-6 main-grid">
+
+            <!-- SIDEBAR -->
+            <aside class="xl:col-span-3 space-y-5">
+                <!-- Player Profile -->
+                <div class="system-panel p-5 text-center animate-system">
+                    <div class="relative inline-block mb-4">
+                        <div class="w-24 h-24 md:w-28 md:h-28 rounded-full bg-gradient-to-br from-cyan-500/20 to-purple-600/20 border-2 border-[var(--cyan)]/50 flex items-center justify-center mx-auto shadow-[0_0_20px_var(--cyan-glow)] overflow-hidden" id="sidebarAvatar">
+                            <span class="text-4xl">👤</span>
+                        </div>
+                        <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-[var(--bg-primary)] border border-[var(--cyan)] px-3 py-0.5 rounded-lg text-xs font-bold text-[var(--cyan)] neon-text font-raj rank-display" id="rankBadge">E-RANK</div>
+                    </div>
+                    <h2 class="text-xl font-black text-[var(--text-primary)] mb-1" id="playerNameDisplay">Player</h2>
+                    <p class="text-sm text-[var(--purple)] font-bold mb-1" id="playerTitleDisplay">Shadow Monarch</p>
+                    <p class="text-xs text-[var(--text-secondary)] mb-3" id="playerSubtitle" data-i18n="shadowMonarch">عاهل الظلال</p>
+
+                    <div class="mb-2">
+                        <div class="flex justify-between text-xs mb-1 font-raj font-bold text-[var(--cyan)]">
+                            <span>LEVEL <span id="currentLevel">1</span></span>
+                            <span id="xpText">0 / 100</span>
+                        </div>
+                        <div class="xp-container w-full">
+                            <div id="xpBar" class="xp-fill" style="width:0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Quote - Anime Style Motivational -->
+                <div class="system-panel p-4 border-r-4 border-r-[var(--purple)] animate-system" style="animation-delay:0.1s">
+                    <div class="flex justify-between text-[10px] text-[var(--cyan)] uppercase tracking-widest mb-2 font-raj system-notification">
+                        <span data-i18n="systemMsg">System Message</span>
+                        <span>رسالة النظام</span>
+                    </div>
+                    <p id="motivationalQuote" class="motivational-quote-anime text-sm leading-relaxed text-[var(--text-primary)] font-medium border-l-2 border-[var(--purple)] pl-3 min-h-[50px] transition-opacity duration-700">
+                        [جارِ تحليل الميثاق...]
+                    </p>
+                </div>
+
+                <!-- Timer & Alarm -->
+                <div class="system-panel p-4 animate-system" style="animation-delay:0.2s">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-xs font-bold text-[var(--cyan)] uppercase tracking-widest font-raj system-notification" data-i18n="questTimer">Quest Timer</span>
+                        <span id="timerStatus" class="text-[9px] px-2 py-0.5 bg-slate-800/50 border border-slate-600/50 text-slate-300 uppercase font-raj rounded">IDLE</span>
+                    </div>
+                    <div class="timer-display text-3xl font-bold text-center text-[var(--text-primary)] mb-3 drop-shadow-[0_0_8px_var(--cyan-glow)]" id="timerDisplay">00:00:00</div>
+                    <div class="grid grid-cols-3 gap-2 mb-3">
+                        <button onclick="Timer.toggle()" id="timerBtn" class="sl-btn py-2 rounded-lg font-bold text-lg">▶</button>
+                        <button onclick="Timer.reset()" class="sl-btn py-2 rounded-lg text-lg"><i class="fas fa-redo"></i></button>
+                        <button onclick="UI.openTimerSettings()" class="sl-btn py-2 rounded-lg text-lg"><i class="fas fa-cog"></i></button>
+                    </div>
+
+                    <!-- Alarm Section -->
+                    <div class="border-t border-[var(--border)] pt-3 mt-3">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-[var(--purple)] uppercase font-raj system-notification" data-i18n="alarm">Alarm</span>
+                            <button onclick="Alarm.toggleSection()" class="text-[10px] text-[var(--cyan)] hover:underline" data-i18n="setAlarm">ضبط</button>
+                        </div>
+                        <div id="alarmSection" class="hidden space-y-2">
+                            <input type="time" id="alarmInput" class="w-full bg-black/30 border border-[var(--border)] rounded-lg p-2 text-[var(--text-primary)] text-center font-raj text-lg focus:border-[var(--cyan)] outline-none">
+                            <div class="flex gap-2">
+                                <button onclick="Alarm.set()" class="sl-btn flex-1 py-2 text-xs" data-i18n="activate">تفعيل</button>
+                                <button onclick="Alarm.clear()" class="sl-btn-danger flex-1 py-2 text-xs rounded-lg border" data-i18n="cancel">إلغاء</button>
+                            </div>
+                        </div>
+                        <div id="alarmActive" class="hidden flex items-center justify-between bg-red-500/10 border border-red-500/30 rounded-lg p-2 mt-2">
+                            <span class="text-xs text-red-400 font-raj"><i class="fas fa-bell mr-1"></i> <span id="alarmTimeDisplay">--:--</span></span>
+                            <button onclick="Alarm.clear()" class="text-red-400 hover:text-red-300 text-xs"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Life Protection Status -->
+                <div id="lifeProtectionPanel" class="system-panel system-panel-red p-3 animate-system hidden" style="animation-delay:0.25s">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-red-500/20 flex items-center justify-center animate-pulse">
+                            <i class="fas fa-shield-heart text-red-400 text-sm"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-red-400 uppercase font-raj system-notification">LIFE PROTECTION</div>
+                            <div class="text-[10px] text-[var(--text-secondary)]" data-i18n="lifeProtectionActive">آلية حماية الحياة نشطة</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="system-panel p-2 space-y-1 animate-system" style="animation-delay:0.3s">
+                    <div class="text-[10px] text-[var(--text-secondary)] px-3 pt-2 pb-1 uppercase tracking-widest font-raj system-notification" data-i18n="questLogs">Quest Logs</div>
+                    <button onclick="Router.navigate('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center justify-between p-2.5 text-[var(--text-secondary)] hover:bg-white/5 font-bold transition-all rounded-lg">
+                        <span><i class="fas fa-home ml-2 w-4"></i> <span data-i18n="dashboard">لوحة التحكم</span></span>
+                        <span class="font-raj text-[10px]">DASH</span>
+                    </button>
+                    <button onclick="Router.navigate('all')" id="nav-all" class="nav-btn w-full flex items-center justify-between p-2.5 bg-[var(--cyan)]/10 text-[var(--cyan)] border border-[var(--cyan)] font-bold transition-all rounded-lg">
+                        <span><i class="fas fa-list ml-2 w-4"></i> <span data-i18n="allTasks">كل المهام</span></span>
+                        <span class="font-raj" id="cnt-all">0</span>
+                    </button>
+                    <button onclick="Router.navigate('active')" id="nav-active" class="nav-btn w-full flex items-center justify-between p-2.5 text-[var(--text-secondary)] hover:bg-white/5 font-bold transition-all rounded-lg">
+                        <span><i class="fas fa-fire ml-2 w-4"></i> <span data-i18n="activeTasks">النشطة</span></span>
+                        <span class="font-raj" id="cnt-active">0</span>
+                    </button>
+                    <button onclick="Router.navigate('boss')" id="nav-boss" class="nav-btn w-full flex items-center justify-between p-2.5 text-[var(--danger)] hover:bg-red-500/10 font-bold transition-all rounded-lg border border-transparent hover:border-red-500/30">
+                        <span><i class="fas fa-skull ml-2 w-4"></i> <span data-i18n="bossDungeons">بوابات الزعيم</span></span>
+                        <span class="font-raj" id="cnt-boss">0</span>
+                    </button>
+                    <button onclick="Router.navigate('dungeons')" id="nav-dungeons" class="nav-btn w-full flex items-center justify-between p-2.5 text-[var(--purple)] hover:bg-[var(--purple)]/10 font-bold transition-all rounded-lg">
+                        <span><i class="fas fa-dungeon ml-2 w-4"></i> <span data-i18n="instantDungeons">الزنازن الفورية</span></span>
+                        <span class="font-raj" id="cnt-dungeons">0</span>
+                    </button>
+                    <button onclick="Router.navigate('inventory')" id="nav-inventory" class="nav-btn w-full flex items-center justify-between p-2.5 text-[var(--cyan)] hover:bg-[var(--cyan)]/10 font-bold transition-all rounded-lg">
+                        <span><i class="fas fa-box-open ml-2 w-4"></i> <span data-i18n="inventory">المخزون اليومي</span></span>
+                        <span class="font-raj" id="cnt-inventory">0</span>
+                    </button>
+                    <button onclick="Router.navigate('store')" id="nav-store" class="nav-btn w-full flex items-center justify-between p-2.5 text-[var(--gold)] hover:bg-[var(--gold)]/10 font-bold transition-all rounded-lg">
+                        <span><i class="fas fa-store ml-2 w-4"></i> <span data-i18n="store">متجر الميثاق</span></span>
+                        <span class="font-raj" id="cnt-store">0</span>
+                    </button>
+                    <button onclick="Router.navigate('charter')" id="nav-charter" class="nav-btn w-full flex items-center justify-between p-2.5 text-emerald-400 hover:bg-emerald-500/10 font-bold transition-all rounded-lg">
+                        <span><i class="fas fa-scroll ml-2 w-4"></i> <span data-i18n="charter">الميثاق</span></span>
+                        <span class="font-raj text-[10px]">CHARTER</span>
+                    </button>
+                    <button onclick="Router.navigate('stats')" id="nav-stats" class="nav-btn w-full flex items-center justify-between p-2.5 text-[var(--purple)] hover:bg-[var(--purple)]/10 font-bold transition-all rounded-lg">
+                        <span><i class="fas fa-chart-line ml-2 w-4"></i> <span data-i18n="statsSkills">السمات والمهارات</span></span>
+                        <span class="font-raj">20</span>
+                    </button>
+                </nav>
+            </aside>
+
+            <!-- MAIN CONTENT -->
+            <main class="xl:col-span-9 space-y-5">
+
+                <!-- Stats Overview -->
+                <section id="statsOverview" class="grid grid-cols-2 md:grid-cols-5 gap-3">
+                    <div class="dashboard-card border-t-2 border-t-[var(--cyan)]">
+                        <div class="flex justify-between text-xs mb-1 text-[var(--text-secondary)]">
+                            <span data-i18n="authority">النفوذ</span>
+                            <span class="font-raj text-[var(--cyan)] text-[10px]">AUTHORITY</span>
+                        </div>
+                        <div class="text-2xl font-bold text-[var(--text-primary)] neon-text font-raj" id="stat-authority">0</div>
+                    </div>
+                    <div class="dashboard-card border-t-2 border-t-[var(--purple)]">
+                        <div class="flex justify-between text-xs mb-1 text-[var(--text-secondary)]">
+                            <span data-i18n="lethality">معدل الإنجاز</span>
+                            <span class="font-raj text-[var(--purple)] text-[10px]">LETHALITY</span>
+                        </div>
+                        <div class="text-2xl font-bold text-[var(--text-primary)] neon-purple font-raj" id="stat-lethality">0%</div>
+                    </div>
+                    <div class="dashboard-card border-t-2 border-t-emerald-500">
+                        <div class="flex justify-between text-xs mb-1 text-[var(--text-secondary)]">
+                            <span data-i18n="totalExp">الخبرة التراكمية</span>
+                            <span class="font-raj text-emerald-400 text-[10px]">TOTAL EXP</span>
+                        </div>
+                        <div class="text-2xl font-bold text-[var(--text-primary)] font-raj" style="color:#10b981;text-shadow:0 0 8px rgba(16,185,129,0.4)" id="stat-totalxp">0</div>
+                    </div>
+                    <div class="dashboard-card border-t-2 border-t-amber-500">
+                        <div class="flex justify-between text-xs mb-1 text-[var(--text-secondary)]">
+                            <span data-i18n="statPoints">نقاط السمات</span>
+                            <span class="font-raj text-amber-400 text-[10px]">POINTS</span>
+                        </div>
+                        <div class="text-2xl font-bold text-[var(--text-primary)] font-raj" style="color:#f59e0b;text-shadow:0 0 8px rgba(245,158,11,0.4)" id="stat-points">0</div>
+                    </div>
+                    <div class="dashboard-card border-t-2 border-t-[var(--gold)]">
+                        <div class="flex justify-between text-xs mb-1 text-[var(--text-secondary)]">
+                            <span data-i18n="gold">الذهب</span>
+                            <span class="font-raj text-[var(--gold)] text-[10px]">GOLD</span>
+                        </div>
+                        <div class="text-2xl font-bold text-[var(--text-primary)] neon-gold font-raj" id="stat-gold">0</div>
+                    </div>
+                </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+
+                <div id="dashboardView" class="space-y-5">
+                    <div class="system-panel p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h2 class="text-2xl font-black text-[var(--cyan)] font-raj flex items-center gap-2 neon-text">
+                                    <i class="fas fa-home"></i> <span data-i18n="dashboard">لوحة التحكم</span>
+                                </h2>
+                                <p class="text-sm text-[var(--text-secondary)] mt-1" data-i18n="dashboardDesc">نظرة عامة على نظامك</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-xs text-[var(--text-secondary)] font-raj system-notification" data-i18n="currentRank">الرتبة الحالية</div>
+                                <div class="text-xl font-bold neon-text font-raj rank-display" id="dashRank">E-RANK</div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Stats Row -->
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+                            <div class="bg-black/20 p-3 rounded-lg border border-[var(--border)]">
+                                <div class="text-[10px] text-[var(--text-secondary)] uppercase font-raj mb-1 system-notification" data-i18n="completedToday">مكتملة اليوم</div>
+                                <div class="text-xl font-bold text-[var(--success)] font-raj" id="dashCompleted">0</div>
+                            </div>
+                            <div class="bg-black/20 p-3 rounded-lg border border-[var(--border)]">
+                                <div class="text-[10px] text-[var(--text-secondary)] uppercase font-raj mb-1 system-notification" data-i18n="pendingToday">معلقة اليوم</div>
+                                <div class="text-xl font-bold text-[var(--warning)] font-raj" id="dashPending">0</div>
+                            </div>
+                            <div class="bg-black/20 p-3 rounded-lg border border-[var(--border)]">
+                                <div class="text-[10px] text-[var(--text-secondary)] uppercase font-raj mb-1 system-notification" data-i18n="bossQuests">مهام الزعيم</div>
+                                <div class="text-xl font-bold text-[var(--danger)] font-raj" id="dashBoss">0</div>
+                            </div>
+                            <div class="bg-black/20 p-3 rounded-lg border border-[var(--border)]">
+                                <div class="text-[10px] text-[var(--text-secondary)] uppercase font-raj mb-1 system-notification" data-i18n="nextLevel">المستوى التالي</div>
+                                <div class="text-xl font-bold text-[var(--cyan)] font-raj" id="dashNextLevel">100 XP</div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity -->
+                        <div class="border-t border-[var(--border)] pt-4">
+                            <h3 class="text-sm font-bold text-[var(--purple)] mb-3 font-raj uppercase tracking-wider system-notification" data-i18n="recentActivity">النشاط الأخير</h3>
+                            <div id="dashboardActivity" class="space-y-2 max-h-40 overflow-y-auto">
+                                <div class="text-sm text-[var(--text-secondary)] text-center py-4" data-i18n="noActivity">لا يوجد نشاط حتى الآن</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                        <button onclick="Router.navigate('all'); setTimeout(()=>document.getElementById('taskInput').focus(), 300)" class="dashboard-card text-center py-4 hover:border-[var(--cyan)]">
+                            <i class="fas fa-plus text-2xl text-[var(--cyan)] mb-2"></i>
+                            <div class="text-sm font-bold" data-i18n="addQuest">إضافة مهمة</div>
+                        </button>
+                        <button onclick="Timer.toggle()" class="dashboard-card text-center py-4 hover:border-[var(--purple)]">
+                            <i class="fas fa-play text-2xl text-[var(--purple)] mb-2"></i>
+                            <div class="text-sm font-bold" data-i18n="startTimer">بدء المؤقت</div>
+                        </button>
+                        <button onclick="Router.navigate('charter')" class="dashboard-card text-center py-4 hover:border-emerald-500">
+                            <i class="fas fa-scroll text-2xl text-emerald-400 mb-2"></i>
+                            <div class="text-sm font-bold" data-i18n="viewCharter">عرض الميثاق</div>
+                        </button>
+                        <button onclick="Router.navigate('stats')" class="dashboard-card text-center py-4 hover:border-[var(--gold)]">
+                            <i class="fas fa-chart-line text-2xl text-[var(--gold)] mb-2"></i>
+                            <div class="text-sm font-bold" data-i18n="viewStats">السمات</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tasks View -->
+                <div id="tasksView" class="hidden space-y-5">
+                    <!-- Add Task -->
+                    <section class="system-panel p-3 flex flex-wrap gap-2 items-center">
+                        <div class="text-[10px] text-[var(--cyan)] absolute -top-2 right-4 bg-[var(--bg-primary)] px-2 font-raj uppercase system-notification" data-i18n="newQuest">New Quest</div>
+                        <input type="text" id="taskInput" data-i18n-placeholder="enterGoal" placeholder="أدخل هدفك... | Enter your goal..." class="flex-grow bg-transparent border-none outline-none px-4 py-3 text-lg font-medium placeholder:text-slate-600 text-[var(--text-primary)]">
+                        <div class="flex gap-2 p-1 w-full md:w-auto">
+                            <select id="questTypeSelect" class="bg-[var(--bg-primary)] font-raj font-bold px-3 py-2 border border-[var(--purple)]/30 outline-none text-[var(--purple)] rounded-lg text-xs">
+                                <option value="daily" data-i18n="dailyQuest">يومية</option>
+                                <option value="main" data-i18n="mainQuest">رئيسية</option>
+                                <option value="urgent" data-i18n="urgentQuest">عاجلة</option>
+                                <option value="side" data-i18n="sideQuest">جانبية</option>
+                            </select>
+                            <select id="prioritySelect" class="bg-[var(--bg-primary)] font-raj font-bold px-3 py-2 border border-[var(--cyan)]/30 outline-none text-[var(--cyan)] rounded-lg text-sm">
+                                <option value="high">S-RANK</option>
+                                <option value="medium" selected>A-RANK</option>
+                                <option value="low">C-RANK</option>
+                            </select>
+                            <label class="flex items-center gap-2 px-3 py-2 border border-red-500/30 rounded-lg cursor-pointer hover:bg-red-500/10 transition">
+                                <input type="checkbox" id="bossCheck" class="accent-red-500 w-4 h-4">
+                                <span class="text-xs font-bold text-red-400" data-i18n="bossQuest">زعيم</span>
+                            </label>
+                            <button onclick="Actions.addTask()" class="sl-btn px-6 py-2 font-black text-xs text-white uppercase tracking-widest rounded-lg" data-i18n="add">إضافة</button>
+                        </div>
+                    </section>
+
+                    <!-- Quest Type Tabs -->
+                    <div class="flex gap-2 overflow-x-auto pb-2">
+                        <button onclick="Actions.filterQuestType('all')" class="quest-filter active px-4 py-2 rounded-lg border border-[var(--cyan)] bg-[var(--cyan)]/10 text-[var(--cyan)] font-bold text-xs whitespace-nowrap" data-filter="all">الكل / All</button>
+                        <button onclick="Actions.filterQuestType('daily')" class="quest-filter px-4 py-2 rounded-lg border border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--cyan)] font-bold text-xs whitespace-nowrap" data-filter="daily">يومية / Daily</button>
+                        <button onclick="Actions.filterQuestType('main')" class="quest-filter px-4 py-2 rounded-lg border border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--purple)] font-bold text-xs whitespace-nowrap" data-filter="main">رئيسية / Main</button>
+                        <button onclick="Actions.filterQuestType('urgent')" class="quest-filter px-4 py-2 rounded-lg border border-[var(--border)] text-[var(--text-secondary)] hover:border-red-500 font-bold text-xs whitespace-nowrap" data-filter="urgent">عاجلة / Urgent</button>
+                        <button onclick="Actions.filterQuestType('side')" class="quest-filter px-4 py-2 rounded-lg border border-[var(--border)] text-[var(--text-secondary)] hover:border-emerald-500 font-bold text-xs whitespace-nowrap" data-filter="side">جانبية / Side</button>
+                    </div>
+
+                    <!-- Tasks Container -->
+                    <div id="taskContainer" class="space-y-2 pb-10"></div>
+                </div>
+
+                <!-- Boss View -->
+                <div id="bossView" class="hidden space-y-5">
+                    <div class="system-panel system-panel-red p-5">
+                        <div class="flex items-center gap-3 mb-3">
+                            <i class="fas fa-dungeon text-2xl text-red-500"></i>
+                            <div>
+                                <h2 class="text-2xl font-black text-red-400 font-raj neon-text">BOSS DUNGEONS</h2>
+                                <p class="text-sm text-[var(--text-secondary)]" data-i18n="bossDesc">بوابات الزعيم - مهام المصير التي تحدد مستقبلك</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="bossContainer" class="space-y-2"></div>
+                </div>
+
+                <!-- Instant Dungeons View -->
+                <div id="dungeonsView" class="hidden space-y-5">
+                    <div class="system-panel p-5 border-2 border-[var(--purple)]/30">
+                        <div class="flex items-center gap-3 mb-3">
+                            <i class="fas fa-dungeon text-2xl text-[var(--purple)]"></i>
+                            <div>
+                                <h2 class="text-2xl font-black text-[var(--purple)] font-raj neon-purple">INSTANT DUNGEONS</h2>
+                                <p class="text-sm text-[var(--text-secondary)]" data-i18n="dungeonsDesc">الزنازن الفورية - المهام العاجلة التي تتطلب تركيزاً فورياً</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="dungeonsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                </div>
+
+                <!-- Inventory View -->
+                <div id="inventoryView" class="hidden space-y-5">
+                    <div class="system-panel p-5 border-2 border-[var(--cyan)]/30">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-box-open text-2xl text-[var(--cyan)]"></i>
+                                <div>
+                                    <h2 class="text-2xl font-black text-[var(--cyan)] font-raj neon-text">DAILY INVENTORY</h2>
+                                    <p class="text-sm text-[var(--text-secondary)]" data-i18n="inventoryDesc">المخزون اليومي - عناصر الميثاق العملياتي</p>
+                                </div>
+                            </div>
+                            <div class="text-xs text-[var(--text-secondary)] font-raj" id="inventoryCount">0 / ∞</div>
+                        </div>
+                    </div>
+                    <div id="inventoryContainer" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+                </div>
+
+                <!-- Store View -->
+                <div id="storeView" class="hidden space-y-5">
+                    <div class="system-panel system-panel-gold p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-store text-2xl text-[var(--gold)]"></i>
+                                <div>
+                                    <h2 class="text-2xl font-black text-[var(--gold)] font-raj neon-gold">CHARTER STORE</h2>
+                                    <p class="text-sm text-[var(--text-secondary)]" data-i18n="storeDesc">متجر الميثاق - اشتري ما يسهل تنفيذ الميثاق</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 system-panel system-panel-gold px-3 py-1.5 rounded-lg">
+                                <i class="fas fa-coins text-[var(--gold)] text-sm"></i>
+                                <span class="font-raj font-bold text-[var(--gold)] text-lg" id="storeGold">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+                        <div class="system-panel p-4 border-2 border-emerald-500/30 cursor-pointer hover:border-emerald-500 transition-all" onclick="Store.buyBlessedBox()">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-xl">
+                                    <i class="fas fa-box"></i>
+                                </div>
+                                <div class="flex-grow">
+                                    <h3 class="font-bold text-emerald-400 mb-1 text-sm" data-i18n="blessedBox">صندوق النعمة</h3>
+                                    <p class="text-xs text-[var(--text-secondary)] mb-2" data-i18n="blessedBoxDesc">يعطي ما تريده</p>
+                                    <div class="price-tag font-raj font-bold text-emerald-400">500 GOLD</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="system-panel p-4 border-2 border-purple-500/30 cursor-pointer hover:border-purple-500 transition-all" onclick="Store.buyCursedBox()">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 text-xl">
+                                    <i class="fas fa-skull"></i>
+                                </div>
+                                <div class="flex-grow">
+                                    <h3 class="font-bold text-purple-400 mb-1 text-sm" data-i18n="cursedBox">صندوق اللعنة</h3>
+                                    <p class="text-xs text-[var(--text-secondary)] mb-2" data-i18n="cursedBoxDesc">يعطي ما تحتاجه (قد لا يكون ما تريده)</p>
+                                    <div class="price-tag font-raj font-bold text-purple-400">300 GOLD</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="storeContainer" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+                </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                <!-- Charter View -->
+                <div id="charterView" class="hidden space-y-5 relative">
+                    <div class="hologram-overlay"></div>
+                    <div class="system-panel p-5 border-2 border-[var(--purple)] relative overflow-hidden rune-border">
+                        <div class="absolute inset-0 bg-gradient-to-br from-[var(--purple)]/5 to-transparent pointer-events-none"></div>
+                        <div class="relative z-10 text-center">
+                            <div class="font-orbitron text-[var(--cyan)] tracking-[0.5em] text-xs mb-2 glow-text system-notification">SYSTEM INTEGRATED CHARTER</div>
+                            <h2 class="text-2xl md:text-3xl font-black text-[var(--text-primary)] mb-1 drop-shadow-[0_0_10px_var(--purple-glow)]">
+                                الميثاق العملياتي المتكامل
+                            </h2>
+                            <p class="text-[var(--text-secondary)] text-xs font-bold">النسخة النهائية - تم تفعيل نظام "الألعاب الذهنية" والترابط العصبي</p>
+                        </div>
+                    </div>
+
+                    <!-- Section 1 -->
+                    <div class="charter-section system-panel p-5 border-r-4 border-r-[var(--cyan)] relative" data-delay="0">
+                        <h3 class="charter-title text-lg font-bold text-[var(--cyan)] mb-3 flex items-center gap-2">
+                            <span>⚡</span>
+                            <span>أولاً: نظام التبادل الروحاني (05:00 - 06:00)</span>
+                        </h3>
+                        <div class="bg-black/30 p-3 rounded-lg border border-[var(--cyan)]/20">
+                            <ul class="space-y-2 text-sm text-[var(--text-primary)]">
+                                <li class="flex items-start gap-2"><span class="text-[var(--purple)] font-bold">▸</span><div><strong class="text-[var(--purple)]">الأيام الوترية:</strong> ورد تدبر + تكرار ومراجعة لما سبق.</div></li>
+                                <li class="flex items-start gap-2"><span class="text-[var(--purple)] font-bold">▸</span><div><strong class="text-[var(--purple)]">الأيام الزوجية:</strong> حفظ جديد + ورد تدبر.</div></li>
+                                <li class="flex items-start gap-2"><span class="text-[var(--purple)] font-bold">▸</span><div><strong class="text-[var(--purple)]">يوم الجمعة:</strong> قراءة سورة الكهف فقط (استراحة ذهنية).</div></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Section 2 -->
+                    <div class="charter-section system-panel p-5 border-r-4 border-r-[var(--purple)] relative overflow-hidden" data-delay="100">
+                        <h3 class="charter-title text-lg font-bold text-[var(--cyan)] mb-4 flex items-center gap-2">
+                            <span class="animate-pulse">📅</span>
+                            <span>ثانياً: الجدول اليومي الموحد</span>
+                        </h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-right border-collapse text-sm">
+                                <thead>
+                                    <tr class="border-b-2 border-[var(--cyan)]/30">
+                                        <th class="p-2 font-orbitron text-[var(--cyan)] text-xs tracking-wider">التوقيت</th>
+                                        <th class="p-2 text-[var(--text-primary)]">النشاط</th>
+                                        <th class="p-2 text-[var(--text-secondary)] text-xs">التفاصيل</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="charterTableBody">
+                                    <tr class="charter-table-row border-b border-[var(--border)]/30"><td class="p-2 font-raj font-bold text-[var(--cyan)]">05:00 - 06:00</td><td class="p-2 font-bold">الكتلة الروحية</td><td class="p-2 text-[var(--text-secondary)] text-xs">ورد القرآن + الفجر وأذكار + تمدد</td></tr>
+                                    <tr class="charter-table-row border-b border-[var(--border)]/30"><td class="p-2 font-raj font-bold text-[var(--cyan)]">06:00 - 08:30</td><td class="p-2 font-bold text-[var(--cyan)]">البرمجة العميقة</td><td class="p-2 text-[var(--text-secondary)] text-xs">مشروع AiMoha (Python/JS)</td></tr>
+                                    <tr class="charter-table-row border-b border-[var(--border)]/30"><td class="p-2 font-raj font-bold text-[var(--cyan)]">08:30 - 10:30</td><td class="p-2 font-bold text-[var(--purple)]">أكاديمية AI</td><td class="p-2 text-[var(--text-secondary)] text-xs">كورسات (ML, LLMs) وتطبيق خوارزميات</td></tr>
+                                    <tr class="charter-table-row border-b border-[var(--border)]/30"><td class="p-2 font-raj font-bold text-[var(--cyan)]">10:30 - 12:00</td><td class="p-2 font-bold">إتقان الإنجليزية</td><td class="p-2 text-[var(--text-secondary)] text-xs">انغماس تقني + بناء مفردات + Shadowing</td></tr>
+                                    <tr class="charter-table-row border-b border-[var(--border)]/30"><td class="p-2 font-raj font-bold text-slate-500">12:00 - 13:00</td><td class="p-2 font-bold text-slate-400">الاستراحة الكبرى</td><td class="p-2 text-[var(--text-secondary)] text-xs">الظهر + غداء بروتيني</td></tr>
+                                    <tr class="charter-table-row border-b border-[var(--border)]/30"><td class="p-2 font-raj font-bold text-[var(--cyan)]">13:00 - 15:00</td><td class="p-2 font-bold text-emerald-400">المعمل التطبيقي</td><td class="p-2 text-[var(--text-secondary)] text-xs">مشاريع AI واقعية وربطها بالبرمجيات</td></tr>
+                                    <tr class="charter-table-row border-b border-[var(--border)]/30"><td class="p-2 font-raj font-bold text-[var(--cyan)]">15:00 - 16:30</td><td class="p-2 font-bold text-rose-400">PPL المطور</td><td class="p-2 text-[var(--text-secondary)] text-xs">دفع، سحب، أرجل + كالستينيكس</td></tr>
+                                    <tr class="charter-table-row border-b border-[var(--border)]/30"><td class="p-2 font-raj font-bold text-[var(--cyan)]">17:30 - 19:30</td><td class="p-2 font-bold text-amber-400">العلوم التجريبية</td><td class="p-2 text-[var(--text-secondary)] text-xs">رياضيات، فيزياء، علوم (تركيز أكاديمي)</td></tr>
+                                    <tr class="charter-table-row border-b border-[var(--border)]/30"><td class="p-2 font-raj font-bold text-[var(--cyan)]">19:30 - 20:30</td><td class="p-2 font-bold text-amber-400">ساعة النشاط والوجبة</td><td class="p-2 text-[var(--text-secondary)] text-xs">المغرب + الشيخ الرسلان + عشاء + رياضة خارجية</td></tr>
+                                    <tr class="charter-table-row border-b border-[var(--border)]/30"><td class="p-2 font-raj font-bold text-[var(--cyan)]">20:30 - 21:30</td><td class="p-2 font-bold text-sky-400">الارتقاء الذهني والبدني</td><td class="p-2 text-[var(--text-secondary)] text-xs">كتب، وثائقيات + الألعاب الذهنية + الرياضة البدنية</td></tr>
+                                    <tr class="charter-table-row"><td class="p-2 font-raj font-bold text-[var(--cyan)]">21:30 - 22:00</td><td class="p-2 font-bold text-sky-400">تجهيز النظام + النوم العميق</td><td class="p-2 text-[var(--text-secondary)] text-xs">تخطيط الغد + أذكار النوم + إيقاف كامل للأنظمة</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Weekly -->
+                    <div class="charter-section system-panel p-5 border-r-4 border-r-emerald-500 relative" data-delay="200">
+                        <h3 class="charter-title text-lg font-bold text-[var(--purple)] mb-4 flex items-center gap-2">
+                            <span>🧠</span>
+                            <span>ثالثاً: التوزيع الأسبوعي الرياضة والوثائقيات</span>
+                        </h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-right weekly-table">
+                                <thead>
+                                    <tr><th>اليوم</th><th>الرياضة</th><th>الألعاب الذهنية</th><th>PPL</th></tr>
+                                </thead>
+                                <tbody class="text-sm">
+                                    <tr class="charter-table-row"><td class="font-bold">الأحد</td><td class="text-[var(--cyan)]">🏀 كرة سلة</td><td class="text-[var(--text-secondary)]">صنع الكتاب الرقمي</td><td class="text-rose-400">Pull</td></tr>
+                                    <tr class="charter-table-row"><td class="font-bold">الإثنين</td><td class="text-[var(--cyan)]">🥊 مواي تاي</td><td class="text-[var(--text-secondary)]">♟️ الشطرنج + وثائقي</td><td class="text-rose-400">Legs</td></tr>
+                                    <tr class="charter-table-row"><td class="font-bold">الثلاثاء</td><td class="text-[var(--cyan)]">🏀 كرة سلة</td><td class="text-[var(--text-secondary)]">📖 قراءة كتب + دوباميكافين</td><td class="text-rose-400">Push</td></tr>
+                                    <tr class="charter-table-row"><td class="font-bold">الأربعاء</td><td class="text-[var(--cyan)]">⚽ كرة قدم</td><td class="text-[var(--text-secondary)]">🔢 السودوكو + وثائقي</td><td class="text-rose-400">Pull</td></tr>
+                                    <tr class="charter-table-row"><td class="font-bold">الخميس</td><td class="text-[var(--cyan)]">🥋 جيجيتسو</td><td class="text-[var(--text-secondary)]">📖 قراءة كتب + دوباميكافين</td><td class="text-rose-400">Abs + Triceps</td></tr>
+                                    <tr class="charter-table-row"><td class="font-bold">الجمعة</td><td class="text-[var(--cyan)]">🚶 مشي هادئ</td><td class="text-[var(--text-secondary)]">🧠 Dual N-Back + صنع الكتاب</td><td class="text-rose-400">Push</td></tr>
+                                    <tr class="charter-table-row"><td class="font-bold">السبت</td><td class="text-[var(--cyan)]">⚽ كرة قدم</td><td class="text-[var(--text-secondary)]">📊 تطوير الذات (تقييم)</td><td class="text-rose-400">Triceps</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Section 4: Mental Games -->
+                    <div class="charter-section system-panel p-5 border-r-4 border-r-emerald-500 relative" data-delay="200">
+                        <h3 class="charter-title text-lg font-bold text-[var(--purple)] mb-4 flex items-center gap-2">
+                            <span>🧠</span>
+                            <span>رابعاً: الألعاب الذهنية والرياضة البدنية</span>
+                        </h3>
+                       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-black/40 p-4 border border-[var(--cyan)]/30">
+                                <h4 class="font-bold text-[var(--cyan)] mb-2">الألعاب الذهنية (الاستراتيجية)</h4>
+                                <ul class="space-y-2 text-[var(--text-primary)]">
+                                    <li>♟️ <strong>الشطرنج (الإثنين):</strong> تفكير مستقبلي، يخدم خوارزميات AI.</li>
+                                    <li>🔢 <strong>سودوكو (الأربعاء):</strong> منطق واستنتاج، أساسي لتنقيح الأكواد (Debugging).</li>
+                                    <li>🧠 <strong>Dual N-Back (الجمعة):</strong> تقوية الذاكرة العاملة والذكاء السائل.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-black/40 p-4 border border-[var(--purple)]/30">
+                                <h4 class="font-bold text-[var(--purple)] mb-2">الرياضة ونظام PPL</h4>
+                                <ul class="space-y-2 text-[var(--text-primary)]">
+                                    <li>🏀 <strong>الأحد والثلاثاء:</strong> كرة سلة + Push (صدر + ساعد) / Pull (ظهر + بيسابس).</li>
+                                    <li>🥊 <strong>الإثنين:</strong> مواي تاي + Legs (أفخاذ + سمانة).</li>
+                                    <li>⚽ <strong>الأربعاء والسبت:</strong> كرة قدم + Pull (ظهر + بيسابس) / ساعد . +  Triceps ترايسابس.</li>
+                                    <li>🥋 <strong>الخميس:</strong> جيجيتسو (BJJ) + سكس باك Abs .   Triceps ترايسابس.</li>
+                                    <li>🚶 <strong>الجمعة:</strong>  مشي هادئ + Push (صدر + أكتاف).</li>
+                                </ul>
+                            </div>
+                             <div class="bg-black/40 p-4 border border-[var(--purple)]/30">
+                                <h4 class="font-bold text-[var(--purple)] mb-2" style="color: bisque;">ثالثاً: التوزيع الأسبوعي الرياضة و الوثائقيات وتكوير الذات + الألعاب الذهنية</h4>
+                                <ul class="space-y-2 text-slate-300">
+                                    <li>🏀 <strong> تم اختيار أفضل 3 ألعاب ذهنية تخدم عقلية المبرمج والرياضي، وتوزيعها على أيام "الفراغ الذهني" النسبي:</strong>
+                                        
+                                         <br>
+
+<br>
+الأحد	كرة سلة	صنع الكتاب الرقمي (الجلسة 1), صنع الكتاب الرقمي (مرحلة التنسيق	Pull (ظهر + بيسابس)
+<br>
+الإثنين	مواي تاي (Muay Thai)	اللعبة 1: الشطرنج (Chess) + وثائقي	Legs (أفخاذ + سمانة)
+<br>
+الثلاثاء	كرة سلة 	قراءة كتب+دوباميكافين	Push (صدر + ساعد)
+<br>
+الأربعاء	كرة قدم	اللعبة 2: السودوكو (Hard Sudoku) + وثائقي	Pull (ظهر + بيسابس)
+<br>
+الخميس	جيجيتسو (BJJ)	قراءة كتب+دوباميكافين	سكس باك Abs . تراي Triceps 
+<br>
+الجمعة	اللعبة 3: Dual N-Back	صنع الكتاب الرقمي (التدقيق النهائي)	Push (صدر + أكتاف)
+<br>
+السبت	كرة قدم	تطوير الذات (تقييم الأسبوع)	 ساعد  . تراي Triceps
+</li>
+                                  
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 5: Special Days -->
+                    <div class="charter-section system-panel p-5 border-r-4 border-r-amber-500 relative" data-delay="300">
+                        <h3 class="charter-title text-lg font-bold text-amber-400 mb-4 flex items-center gap-2">
+                            <span>🔥</span>
+                            <span>خامساً: الأيام الخاصة (خميس، جمعة، سبت)</span>
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="p-3 rounded-lg border-r-4 border-amber-500 bg-gradient-to-r from-amber-500/5 to-transparent">
+                                <strong class="text-amber-400 text-base flex items-center gap-2 mb-2"><i class="fas fa-sun"></i> خميس الإنجاز</strong>
+                                <ul class="space-y-1 text-sm text-[var(--text-primary)]">
+                                    <li>• قرآن كريم تكرار وورد ساعة ونصف</li>
+                                    <li>• كتاب التوحيد + رياض الصالحين + البداية والنهاية + أحكام التجويد - 3 ساعات</li>
+                                    <li>• مراجعة مصطلحات إنجليزية - ساعتين</li>
+                                    <li>• صنع وتعلم الموسيقى والغيتار والبيانو - ساعة</li>
+                                    <li>• Legs ساعة ونصف + سماع قرآن تدبر ساعة</li>
+                                    <li>• ماراثون مواد الحفظ (تاريخ وجغرافيا + علوم إسلامية) باستخدام الخرائط الذهنية - ساعتين</li>
+                                    <li>• مهارات اللغات (فرنسية وعربية وإنجليزية) - ساعتين</li>
+                                    <li>• قراءة كتب + دوباميكافين ساعة ونصف</li>
+                                    <li>• جيجيتسو ساعة + تطوير مواقع وجني المال ساعة ونصف</li>
+                                    <li>• صناعة المحتوى: تصوير فيديوهات و Hooks قوية - ساعة</li>
+                                </ul>
+                            </div>
+                            <div class="p-3 rounded-lg border-r-4 border-emerald-500 bg-gradient-to-r from-emerald-500/5 to-transparent">
+                                <strong class="text-emerald-400 text-base flex items-center gap-2 mb-2"><i class="fas fa-mosque"></i> جمعة الإبداع</strong>
+                                <ul class="space-y-1 text-sm text-[var(--text-primary)]">
+                                    <li>• 05:00 - 08:00: سورة الكهف + أذكار الصباح + مراجعة شاملة لدروس الأسبوع</li>
+                                    <li>• تعلم حرفة حلاقة الشعر صالون - ساعة</li>
+                                    <li>• المونتاج الاحترافي - ساعتين ونصف</li>
+                                    <li>• تعلم ألعاب الخفة - ساعة</li>
+                                    <li>• 4 ساعات: مراجعة أكواد AiMoha + تحديثات السيرفرات + تحليل المنافسين + صنع مواقع</li>
+                                    <li>• جلسة Dual N-Back + مشي هادئ + صنع الكتاب الرقمي</li>
+                                </ul>
+                            </div>
+                            <div class="p-3 rounded-lg border-r-4 border-sky-500 bg-gradient-to-r from-sky-500/5 to-transparent">
+                                <strong class="text-sky-400 text-base flex items-center gap-2 mb-2"><i class="fas fa-star"></i> سبت الإتقان</strong>
+                                <ul class="space-y-1 text-sm text-[var(--text-primary)]">
+                                    <li>• 05:00 - 10:00: مراجعة شاملة لدروس الأسبوع (فيزياء) + قرآن حفظ جديد وورد 5 ساعات</li>
+                                    <li>• 10:00 - 14:00: تعلم الهكر الأخلاقي + مراجعة مصطلحات إنجليزية - 4 ساعات</li>
+                                    <li>• سماع قرآن تدبر وتحسين نبرة الصوت ساعة</li>
+                                    <li>• Push (صدر + أكتاف) ساعة + كرة القدم 17:00 - 18:30</li>
+                                    <li>• غيتار وبيانو تعلم وصنع موسيقى ساعتين</li>
+                                    <li>• تطوير الذات (تقييم الأسبوع) 45 دقيقة</li>
+                                    <li>• مراقبة المشاريع المطورة تطوير الويب ساعة</li>
+                                    <li>• 20:30 - 21:30: تحديث قائمة "المهام الصعبة" للأسبوع القادم</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 6: Technical Guidelines -->
+                    <div class="charter-section system-panel p-5 border-r-4 border-r-purple-500 relative" data-delay="400">
+                        <h3 class="charter-title text-lg font-bold text-purple-400 mb-4 flex items-center gap-2">
+                            <span>👻</span>
+                            <span>سادساً: التوجيهات الفنية للأداء الأقصى</span>
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="p-3 rounded-lg border-r-3 border-amber-500 bg-amber-500/5">
+                                <strong class="text-amber-400 text-sm flex items-center gap-2 mb-2"><i class="fas fa-exclamation-triangle"></i> ملاحظة حاسمة لعمرك (16-17 سنة)</strong>
+                                <div class="text-sm text-[var(--text-primary)] space-y-1">
+                                    <p>• في الإنجليزية: استمر في استماع بودكاست Lex Fridman؛ المصطلحات وقودك في "أكاديمية AI".</p>
+                                    <p>• في نظام PPL: ركز في Push على ثبات Handstand، وفي Pull على العقلة المتفجرة، وفي Legs على قوة القفز.</p>
+                                    <p>• في صنع الكتب: استخدم حصص (الأحد، الثلاثاء، الجمعة) لإنهاء الكتاب الرقمي.</p>
+                                    <p>• في البرمجة: ابدأ في دمج "المنطق" من الشطرنج في بناء الـ Agents داخل AiMoha.</p>
+                                </div>
+                            </div>
+                            <div class="p-3 rounded-lg border-r-3 border-emerald-500 bg-emerald-500/5">
+                                <strong class="text-emerald-400 text-sm flex items-center gap-2 mb-2"><i class="fas fa-chart-line"></i> تقدير الزيادة المتوقعة</strong>
+                                <div class="grid grid-cols-3 gap-2 text-center text-xs mt-2">
+                                    <div class="bg-black/30 p-2 rounded">
+                                        <div class="text-[var(--text-secondary)] mb-1">بعد 3 أشهر</div>
+                                        <div class="text-emerald-400 font-bold font-raj">1.5 - 2.5 سم</div>
+                                    </div>
+                                    <div class="bg-black/30 p-2 rounded">
+                                        <div class="text-[var(--text-secondary)] mb-1">بعد 6 أشهر</div>
+                                        <div class="text-emerald-400 font-bold font-raj">3 - 5 سم</div>
+                                    </div>
+                                    <div class="bg-black/30 p-2 rounded">
+                                        <div class="text-[var(--text-secondary)] mb-1">بعد عام</div>
+                                        <div class="text-emerald-400 font-bold font-raj">5 - 8 سم</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats & Skills View -->
+                <div id="statsView" class="hidden space-y-5">
+                    <div class="system-panel p-5">
+                        <h2 class="text-lg font-black text-[var(--cyan)] mb-3 flex items-center gap-2 font-raj neon-text">
+                            <i class="fas fa-chart-bar"></i> <span data-i18n="the20Attributes">الـ 20 سمة (الميثاق)</span>
+                        </h2>
+                        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2" id="statsGrid"></div>
+                        <div class="mt-3 p-2 bg-black/20 rounded-lg border border-[var(--border)]">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-[var(--text-secondary)]" data-i18n="availablePoints">نقاط التطوير المتاحة:</span>
+                                <span class="neon-text font-bold font-raj text-lg" id="availableStatPoints">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="system-panel p-5">
+                        <h2 class="text-lg font-black text-[var(--purple)] mb-3 flex items-center gap-2 font-raj neon-purple">
+                            <i class="fas fa-bolt"></i> <span data-i18n="skills">المهارات</span>
+                        </h2>
+                        <div class="space-y-2" id="skillsContainer"></div>
+                    </div>
+                    <!-- Sovereign Stats Analytics -->
+                    <div class="system-panel p-5 mt-4">
+                        <h2 class="text-lg font-black text-[var(--cyan)] mb-4 flex items-center gap-2 font-raj neon-text">
+                            <i class="fas fa-chart-bar"></i> <span data-i18n="sovereignStats">Sovereign Stats Analytics</span>
+                        </h2>
+                        <div class="stats-canvas-container">
+                            <canvas id="statsCanvas"></canvas>
+                        </div>
+                        <div class="chart-legend">
+                            <div class="chart-legend-item">
+                                <div class="chart-legend-dot" style="background:#00f0ff;color:#00f0ff;"></div>
+                                <span class="text-[var(--cyan)] font-bold">AI Mastery</span>
+                            </div>
+                            <div class="chart-legend-item">
+                                <div class="chart-legend-dot" style="background:#9d4edd;color:#9d4edd;"></div>
+                                <span class="text-[var(--purple)] font-bold">Cyber Security</span>
+                            </div>
+                            <div class="chart-legend-item">
+                                <div class="chart-legend-dot" style="background:#ef4444;color:#ef4444;"></div>
+                                <span class="text-red-400 font-bold">Strength</span>
+                            </div>
+                            <div class="chart-legend-item">
+                                <div class="chart-legend-dot" style="background:#ffd700;color:#ffd700;"></div>
+                                <span class="text-[var(--gold)] font-bold">Focus</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Timer Settings Modal -->
+    <div id="timerModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 class="font-raj text-xl font-black text-[var(--cyan)] mb-6 text-center uppercase tracking-widest border-b border-[var(--border)] pb-4 neon-text" data-i18n="setTimer">Set Quest Timer</h3>
+            <div class="flex justify-center gap-4 mb-6 text-center">
+                <div>
+                    <label class="block text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-widest mb-1 font-raj system-notification">Hours</label>
+                    <input type="number" id="inputHours" min="0" max="23" value="0" class="w-16 bg-black/50 border border-[var(--cyan)] py-2 text-center text-xl font-raj text-[var(--text-primary)] outline-none focus:shadow-[0_0_10px_var(--cyan-glow)] rounded-lg">
+                </div>
+                <div class="text-2xl text-[var(--cyan)] font-bold self-center pt-4">:</div>
+                <div>
+                    <label class="block text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-widest mb-1 font-raj system-notification">Minutes</label>
+                    <input type="number" id="inputMinutes" min="0" max="59" value="25" class="w-16 bg-black/50 border border-[var(--cyan)] py-2 text-center text-xl font-raj text-[var(--text-primary)] outline-none focus:shadow-[0_0_10px_var(--cyan-glow)] rounded-lg">
+                </div>
+                <div class="text-2xl text-[var(--cyan)] font-bold self-center pt-4">:</div>
+                <div>
+                    <label class="block text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-widest mb-1 font-raj system-notification">Seconds</label>
+                    <input type="number" id="inputSeconds" min="0" max="59" value="0" class="w-16 bg-black/50 border border-[var(--cyan)] py-2 text-center text-xl font-raj text-[var(--text-primary)] outline-none focus:shadow-[0_0_10px_var(--cyan-glow)] rounded-lg">
+                </div>
+            </div>
+            <div class="flex items-center justify-center gap-3 mb-6 p-3 bg-red-500/5 border border-red-500/20 rounded-lg">
+                <input type="checkbox" id="dungeonLockToggle" class="w-5 h-5 accent-red-500 cursor-pointer">
+                <label for="dungeonLockToggle" class="text-sm font-bold text-red-400 font-raj cursor-pointer flex items-center gap-2">
+                    <i class="fas fa-lock"></i>
+                    <span data-i18n="dungeonLock">قفل الزنزانة (Dungeon Lock)</span>
+                </label>
+                <span class="text-[10px] text-[var(--text-secondary)]">يمنع مغادرة الصفحة أثناء Pomodoro</span>
+            </div>
+            <div class="flex gap-3">
+                <button onclick="Timer.saveSettings()" class="flex-1 sl-btn text-white font-bold py-3 uppercase font-raj tracking-widest rounded-lg" data-i18n="confirm">Confirm</button>
+                <button onclick="UI.closeTimerSettings()" class="flex-1 bg-transparent border border-red-500 text-red-500 hover:bg-red-500 hover:text-white font-bold py-3 transition-colors uppercase font-raj rounded-lg" data-i18n="cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level Up Modal -->
+    <div id="levelUpModal" class="modal-overlay">
+        <div class="modal-content border-2 border-[var(--cyan)]" style="box-shadow: 0 0 40px var(--cyan-glow);">
+            <div class="text-center">
+                <div class="font-raj text-[var(--cyan)] tracking-[0.5em] mb-2 font-bold text-sm system-notification">SYSTEM NOTIFICATION</div>
+                <h2 class="font-raj text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-[var(--cyan)] mb-2 drop-shadow-[0_0_10px_var(--cyan-glow)]">
+                    LEVEL UP
+                </h2>
+                <div class="text-[var(--text-primary)] font-bold mb-4 tracking-widest text-base" data-i18n="levelUpText">لقد ارتقيت في المستوى!</div>
+                <div class="flex justify-center items-center gap-4 mb-4">
+                    <div class="font-raj text-3xl text-[var(--text-secondary)] line-through decoration-[var(--purple)]" id="milestoneOldLevel">1</div>
+                    <span class="text-2xl text-[var(--cyan)]">➤</span>
+                    <div class="font-raj text-5xl text-[var(--cyan)] neon-text font-black" id="milestoneLevelText">2</div>
+                </div>
+                <div class="bg-black/50 border-l-4 border-[var(--purple)] p-3 text-right mb-4 rounded-lg">
+                    <p id="milestoneMessage" class="text-[var(--cyan)] text-base leading-relaxed font-bold">رسالة النظام</p>
+                </div>
+                <button onclick="Milestone.hide()" class="sl-btn text-white font-black py-3 px-12 text-base tracking-widest uppercase font-raj border-2 rounded-lg">
+                    <span data-i18n="accept">ACCEPT</span> (متابعة)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    // ==================== STATE & DATA ====================
+    const MAX_LEVEL = 5000;
+    
+    const State = {
+        tasks: [],
+        player: {
+            nameAr: '',
+            nameEn: '',
+            titleAr: '',
+            titleEn: '',
+            avatar: null,
+            level: 1,
+            xp: 0,
+            xpToNext: 100,
+            gold: 0,
+            statPoints: 0,
+            stats: {},
+            skills: [],
+            inventory: [],
+            history: []
+        },
+        settings: {
+            lang: 'ar',
+            theme: 'dark',
+            sound: true,
+            autoSave: true
+        },
+        timer: { running: false, seconds: 0, interval: null },
+        alarm: { time: null, active: false },
+        currentFilter: 'all',
+        questTypeFilter: 'all',
+        difficultyMultiplier: 1
+    };
+
+    const RANKS = ['E','D','C','B','A','S','SS','SSS','MONARCH','ABSOLUTE','GOD'];
+
+    // Anime-style motivational quotes about the operational charter
+    const QUOTES = [
+        { ar: 'النظام يتتبع تقدمك. استمر في تنفيذ الميثاق العملياتي.', en: 'The system tracks your progress. Continue executing the operational charter.' },
+        { ar: 'كل مهمة مكتملة تقربك من المستوى 5000. لا تتوقف.', en: 'Every completed task brings you closer to Level 5000. Never stop.' },
+        { ar: 'العاهل لا يتوقف أبداً. الميثاق هو قانونك.', en: 'The Monarch never stops. The Charter is your law.' },
+        { ar: 'قوة الإرادة هي أقوى مهارة في نظامك.', en: 'Willpower is the strongest skill in your system.' },
+        { ar: 'حماية الحياة نشطة. لا تستسلم للمهام الصعبة.', en: 'Life protection is active. Do not surrender to difficult quests.' },
+        { ar: 'البرمجة العميقة في 06:00-08:30 هي بوابتك للقوة.', en: 'Deep programming at 06:00-08:30 is your gate to power.' },
+        { ar: 'الكتلة الروحية في 05:00 تقوي إرادتك لليوم كله.', en: 'The spiritual block at 05:00 strengthens your will for the entire day.' },
+        { ar: 'PPL المطور يبني جسد العاهل الحقيقي.', en: 'Advanced PPL builds the true Monarch\'s body.' },
+        { ar: 'أكاديمية AI هي سيفك في عالم التقنية.', en: 'AI Academy is your sword in the tech world.' },
+        { ar: 'الألعاب الذهنية تُحَوِّل عقلك إلى آلة استراتيجية.', en: 'Mental games transform your mind into a strategic machine.' },
+        { ar: 'خميس الإنجاز: يوم تُعيد فيه تشكيل مصيرك.', en: 'Achievement Thursday: A day to reshape your destiny.' },
+        { ar: 'جمعة الإبداع: استرخِ، لكن لا تتوقف عن التطور.', en: 'Creativity Friday: Relax, but never stop evolving.' },
+        { ar: 'سبت الإتقان: مراجعة شاملة = قوة مطلقة.', en: 'Mastery Saturday: Comprehensive review = absolute power.' },
+        { ar: 'الشطرنج يعلمك التفكير المستقبلي كـ AI Agent.', en: 'Chess teaches you future-thinking like an AI Agent.' },
+        { ar: 'Dual N-Back يُعَدِّل ذاكرتك العاملة للمستويات العليا.', en: 'Dual N-Back upgrades your working memory for higher levels.' },
+        { ar: 'السودوكو يُدَرِّب منطقك على تنقيح الأكواد.', en: 'Sudoku trains your logic for code debugging.' },
+        { ar: 'مواي تاي يُعَلِّمك الانضباط كالبرمجة.', en: 'Muay Thai teaches you discipline like programming.' },
+        { ar: 'الجيجيتسو يُعَلِّمك حل المشكلات تحت الضغط.', en: 'BJJ teaches you problem-solving under pressure.' },
+        { ar: 'كرة السلة تُطوِّر تنسيقك العصبي العضلي.', en: 'Basketball develops your neuromuscular coordination.' },
+        { ar: 'القرآن الكريم هو أصل كل قوة في النظام.', en: 'The Holy Quran is the origin of all power in the system.' },
+        { ar: 'التخطيط الليلي يُحَضِّر نظامك لليوم التالي.', en: 'Night planning prepares your system for the next day.' },
+        { ar: 'النوم العميق هو تحديث النظام الداخلي.', en: 'Deep sleep is the internal system update.' },
+        { ar: 'كل ساعة في الميثاق تُساوي 100 نقطة خبرة.', en: 'Every hour in the Charter equals 100 XP points.' },
+        { ar: 'التركيز الفائق هو المفتاح لفتح المستويات العليا.', en: 'Hyper-focus is the key to unlocking higher levels.' },
+        { ar: 'لا يوجد سقف... فقط مستويات تنتظر اكتشافها.', en: 'There is no ceiling... only levels waiting to be discovered.' }
+    ];
+
+    const i18n = {
+        ar: {
+            loginDesc: 'أدخل بياناتك لتفعيل النظام',
+            addPhoto: 'إضافة صورة',
+            playerNameAr: 'اسم اللاعب (العربية)',
+            playerNameEn: 'Player Name (English)',
+            playerTitleAr: 'اللقب (العربية)',
+            playerTitleEn: 'Title (English)',
+            activateSystem: 'تفعيل النظام',
+            loginFooter: 'جميع البيانات تُحفظ محلياً في جهازك فقط',
+            systemSubtitle: 'نظام العاهل المتكامل',
+            shadowMonarch: 'عاهل الظلال',
+            systemMsg: 'System Message',
+            questTimer: 'Quest Timer',
+            alarm: 'Alarm',
+            setAlarm: 'ضبط',
+            activate: 'تفعيل',
+            cancel: 'إلغاء',
+            lifeProtectionActive: 'آلية حماية الحياة نشطة',
+            questLogs: 'Quest Logs',
+            dashboard: 'لوحة التحكم',
+            allTasks: 'كل المهام',
+            activeTasks: 'النشطة',
+            bossDungeons: 'بوابات الزعيم',
+            instantDungeons: 'الزنازن الفورية',
+            inventory: 'المخزون اليومي',
+            store: 'متجر الميثاق',
+            charter: 'الميثاق',
+            statsSkills: 'السمات والمهارات',
+            authority: 'النفوذ',
+            lethality: 'معدل الإنجاز',
+            totalExp: 'الخبرة التراكمية',
+            statPoints: 'نقاط السمات',
+            gold: 'الذهب',
+            newQuest: 'New Quest',
+            enterGoal: 'أدخل هدفك...',
+            dailyQuest: 'يومية',
+            mainQuest: 'رئيسية',
+            urgentQuest: 'عاجلة',
+            sideQuest: 'جانبية',
+            bossQuest: 'زعيم',
+            add: 'إضافة',
+            setTimer: 'ضبط المؤقت',
+            confirm: 'تأكيد',
+            levelUpText: 'لقد ارتقيت في المستوى!',
+            accept: 'متابعة',
+            languageChanged: 'تم تغيير اللغة',
+            themeChanged: 'تم تغيير المظهر',
+            taskAdded: 'تمت إضافة المهمة',
+            taskCompleted: 'تم إنجاز المهمة',
+            taskDeleted: 'تم حذف المهمة',
+            timerStarted: 'بدأ المؤقت',
+            timerPaused: 'توقف المؤقت',
+            timerFinished: 'انتهى الوقت!',
+            alarmSet: 'تم ضبط المنبه',
+            alarmRinging: 'المنبه يرن!',
+            goldEarned: 'ذهب مكتسب',
+            xpEarned: 'خبرة مكتسبة',
+            autoSaveEnabled: 'الحفظ التلقائي مفعل',
+            dashboardDesc: 'نظرة عامة على نظامك',
+            currentRank: 'الرتبة الحالية',
+            completedToday: 'مكتملة اليوم',
+            pendingToday: 'معلقة اليوم',
+            bossQuests: 'مهام الزعيم',
+            nextLevel: 'المستوى التالي',
+            recentActivity: 'النشاط الأخير',
+            noActivity: 'لا يوجد نشاط حتى الآن',
+            addQuest: 'إضافة مهمة',
+            startTimer: 'بدء المؤقت',
+            viewCharter: 'عرض الميثاق',
+            viewStats: 'السمات',
+            inventoryDesc: 'المخزون اليومي - عناصر الميثاق العملياتي',
+            storeDesc: 'متجر الميثاق - اشتري ما يسهل تنفيذ الميثاق',
+            blessedBox: 'صندوق النعمة',
+            blessedBoxDesc: 'يعطي ما تريده',
+            cursedBox: 'صندوق اللعنة',
+            cursedBoxDesc: 'يعطي ما تحتاجه (قد لا يكون ما تريده)',
+            bossDesc: 'بوابات الزعيم - مهام المصير التي تحدد مستقبلك',
+            dungeonsDesc: 'الزنازن الفورية - المهام العاجلة التي تتطلب تركيزاً فورياً',
+            the20Attributes: 'الـ 20 سمة (الميثاق)',
+            availablePoints: 'نقاط التطوير المتاحة:',
+            skills: 'المهارات',
+            dungeonLock: 'قفل الزنزانة',
+            sovereignStats: 'إحصائيات الميثاق السيادية',
+            bossEpicText: 'لقد هزمت الزعيم!'
+        },
+        en: {
+            loginDesc: 'Enter your data to activate the system',
+            addPhoto: 'Add Photo',
+            playerNameAr: 'Player Name (Arabic)',
+            playerNameEn: 'Player Name (English)',
+            playerTitleAr: 'Title (Arabic)',
+            playerTitleEn: 'Title (English)',
+            activateSystem: 'Activate System',
+            loginFooter: 'All data is saved locally on your device',
+            systemSubtitle: 'Integrated Monarch System',
+            shadowMonarch: 'Shadow Monarch',
+            systemMsg: 'System Message',
+            questTimer: 'Quest Timer',
+            alarm: 'Alarm',
+            setAlarm: 'Set',
+            activate: 'Activate',
+            cancel: 'Cancel',
+            lifeProtectionActive: 'Life Protection Active',
+            questLogs: 'Quest Logs',
+            dashboard: 'Dashboard',
+            allTasks: 'All Tasks',
+            activeTasks: 'Active',
+            bossDungeons: 'Boss Dungeons',
+            instantDungeons: 'Instant Dungeons',
+            inventory: 'Daily Inventory',
+            store: 'Charter Store',
+            charter: 'The Charter',
+            statsSkills: 'Stats & Skills',
+            authority: 'Authority',
+            lethality: 'Lethality',
+            totalExp: 'Total EXP',
+            statPoints: 'Stat Points',
+            gold: 'Gold',
+            newQuest: 'New Quest',
+            enterGoal: 'Enter your goal...',
+            dailyQuest: 'Daily',
+            mainQuest: 'Main',
+            urgentQuest: 'Urgent',
+            sideQuest: 'Side',
+            bossQuest: 'Boss',
+            add: 'Add',
+            setTimer: 'Set Timer',
+            confirm: 'Confirm',
+            levelUpText: 'You have leveled up!',
+            accept: 'Continue',
+            languageChanged: 'Language changed',
+            themeChanged: 'Theme changed',
+            taskAdded: 'Task added',
+            taskCompleted: 'Task completed',
+            taskDeleted: 'Task deleted',
+            timerStarted: 'Timer started',
+            timerPaused: 'Timer paused',
+            timerFinished: 'Time is up!',
+            alarmSet: 'Alarm set',
+            alarmRinging: 'Alarm ringing!',
+            goldEarned: 'Gold earned',
+            xpEarned: 'XP earned',
+            autoSaveEnabled: 'Auto-save enabled',
+            dashboardDesc: 'Overview of your system',
+            currentRank: 'Current Rank',
+            completedToday: 'Completed Today',
+            pendingToday: 'Pending Today',
+            bossQuests: 'Boss Quests',
+            nextLevel: 'Next Level',
+            recentActivity: 'Recent Activity',
+            noActivity: 'No activity yet',
+            addQuest: 'Add Quest',
+            startTimer: 'Start Timer',
+            viewCharter: 'View Charter',
+            viewStats: 'Stats',
+            inventoryDesc: 'Daily Inventory - Charter operational items',
+            storeDesc: 'Charter Store - Buy what eases the charter',
+            blessedBox: 'Blessed Box',
+            blessedBoxDesc: 'Gives what you want',
+            cursedBox: 'Cursed Box',
+            cursedBoxDesc: 'Gives what you need (may not be what you want)',
+            bossDesc: 'Boss Dungeons - Destiny tasks that define your future',
+            dungeonsDesc: 'Instant Dungeons - Urgent tasks requiring immediate focus',
+            the20Attributes: 'The 20 Attributes (Charter)',
+            availablePoints: 'Available Points:',
+            skills: 'Skills',
+            dungeonLock: 'Dungeon Lock',
+            sovereignStats: 'Sovereign Stats Analytics',
+            bossEpicText: 'You have defeated the Boss!'
+        }
+    };
+
+    const INITIAL_STATS = [
+        'القوة البدنية', 'السرعة', 'التحمل', 'الذكاء', 'التركيز',
+        'الإرادة', 'القيادة', 'الاستراتيجية', 'البرمجة', 'تحليل البيانات',
+        'اللغات', 'الحفظ', 'الفهم', 'الإبداع', 'الصبر',
+        'الجاذبية', 'الثقة', 'المرونة', 'التخطيط', 'التنفيذ'
+    ];
+
+    const INITIAL_SKILLS = [
+        { name: 'Python Mastery', level: 1, max: 10 },
+        { name: 'Machine Learning', level: 1, max: 10 },
+        { name: 'Deep Learning', level: 1, max: 10 },
+        { name: 'English Fluency', level: 1, max: 10 },
+        { name: 'Arabic Mastery', level: 1, max: 10 },
+        { name: 'Calisthenics', level: 1, max: 10 },
+        { name: 'Martial Arts', level: 1, max: 10 },
+        { name: 'Quran Memorization', level: 1, max: 10 }
+    ];
+
+    const STORE_ITEMS = [
+        { id: 'pomodoro', name: 'Pomodoro Crystal', nameAr: 'بلورة بومودورو', desc: '+25 min focus boost', descAr: '+25 دقيقة تركيز', price: 100, icon: 'fa-hourglass-half' },
+        { id: 'energy', name: 'Energy Potion', nameAr: 'جرعة الطاقة', desc: 'Restore full stamina', descAr: 'استعادة الطاقة الكاملة', price: 150, icon: 'fa-bolt' },
+        { id: 'shield', name: 'Focus Shield', nameAr: 'درع التركيز', desc: 'Block distractions', descAr: 'حجب المشتتات', price: 200, icon: 'fa-shield-alt' },
+        { id: 'book', name: 'Knowledge Tome', nameAr: 'كتاب المعرفة', desc: '+50 XP instantly', descAr: '+50 خبرة فورية', price: 250, icon: 'fa-book' },
+        { id: 'sword', name: 'Execution Blade', nameAr: 'شفرة التنفيذ', desc: 'Double task rewards', descAr: 'مضاعفة مكافآت المهام', price: 500, icon: 'fa-khanda' },
+        { id: 'ring', name: 'Time Ring', nameAr: 'خاتم الوقت', desc: 'Slow down timer', descAr: 'إبطاء المؤقت', price: 300, icon: 'fa-ring' }
+    ];
+
+    // ==================== LOCAL STORAGE ====================
+    const Storage = {
+        save() {
+            const data = {
+                player: State.player,
+                tasks: State.tasks,
+                settings: State.settings,
+                alarm: State.alarm,
+                difficultyMultiplier: State.difficultyMultiplier,
+                timestamp: Date.now()
+            };
+            localStorage.setItem('sl_system_v3', JSON.stringify(data));
+            Toast.show('autoSaveEnabled', 'fa-save');
+        },
+        load() {
+            try {
+                const raw = localStorage.getItem('sl_system_v3');
+                if (!raw) return false;
+                const data = JSON.parse(raw);
+                if (data.player) State.player = { ...State.player, ...data.player };
+                if (data.tasks) State.tasks = data.tasks;
+                if (data.settings) State.settings = { ...State.settings, ...data.settings };
+                if (data.alarm) State.alarm = data.alarm;
+                if (data.difficultyMultiplier) State.difficultyMultiplier = data.difficultyMultiplier;
+                return true;
+            } catch (e) {
+                console.error('Load error:', e);
+                return false;
+            }
+        },
+        clear() {
+            localStorage.removeItem('sl_system_v3');
+        }
+    };
+
+    // Auto-save interval
+    setInterval(() => {
+        if (State.settings.autoSave && document.getElementById('mainApp') && !document.getElementById('mainApp').classList.contains('hidden')) {
+            Storage.save();
+        }
+    }, 30000);
+
+    // ==================== DIFFICULTY SYSTEM (Every 50 Levels) ====================
+    const Difficulty = {
+        check(level) {
+            if (level > 1 && level % 50 === 0 && level < MAX_LEVEL) {
+                this.show(level);
+                // Increase difficulty multiplier
+                State.difficultyMultiplier = 1 + (level / 50) * 0.15;
+                Storage.save();
+            }
+        },
+        show(level) {
+            const multiplier = State.difficultyMultiplier || 1;
+            document.getElementById('difficultyLevelText').textContent = 
+                State.settings.lang === 'ar' ? `تم الوصول للمستوى ${level}` : `LEVEL ${level} REACHED`;
+            
+            const messages = [
+                { 
+                    ar: `تحذير: صعوبة النظام تزداد بمعدل ${(multiplier * 100).toFixed(0)}%. التحديات أصبحت أقوى. هل أنت مستعد للمستويات القادمة؟`, 
+                    en: `Warning: System difficulty increased to ${(multiplier * 100).toFixed(0)}%. Challenges are getting stronger. Are you ready for the upcoming levels?` 
+                },
+                { 
+                    ar: `النظام يتطور. المهام تتطلب تركيزاً أعمق. الميثاق العملياتي هو درعك الوحيد.`, 
+                    en: 'The system is evolving. Tasks require deeper focus. The Operational Charter is your only shield.' 
+                },
+                { 
+                    ar: `لقد دخلت منطقة الخطر. كل مهمة غير مكتملة تُضعف نظامك. استمر أو تُدمر.`, 
+                    en: 'You have entered the danger zone. Every incomplete task weakens your system. Continue or be destroyed.' 
+                }
+            ];
+            const msg = messages[Math.floor(Math.random() * messages.length)];
+            document.getElementById('difficultyMessage').textContent = State.settings.lang === 'ar' ? msg.ar : msg.en;
+            document.getElementById('difficultySubMessage').textContent = State.settings.lang === 'ar' ? msg.en : msg.ar;
+            
+            document.getElementById('difficultyXp').textContent = `↑ ${(150 + (level/50)*10).toFixed(0)}%`;
+            document.getElementById('difficultyBoss').textContent = `↑ ${(200 + (level/50)*20).toFixed(0)}%`;
+            document.getElementById('difficultyReward').textContent = `↑ ${(125 + (level/50)*5).toFixed(0)}%`;
+            
+            document.getElementById('difficultyModal').classList.add('active');
+            
+            if (typeof confetti !== 'undefined') {
+                confetti({ 
+                    particleCount: 100, 
+                    spread: 80, 
+                    origin: { y: 0.6 }, 
+                    colors: ['#ff1a1a', '#ff4d4d', '#ffffff', '#ff6666'] 
+                });
+            }
+        },
+        hide() {
+            document.getElementById('difficultyModal').classList.remove('active');
+        }
+    };
+
+    // ==================== CRIMSON MODE (Level 1000+) ====================
+    const CrimsonMode = {
+        check(level) {
+            if (level >= 1000) {
+                document.body.classList.add('crimson-mode');
+                if (!State.player.crimsonActivated) {
+                    State.player.crimsonActivated = true;
+                    Toast.showRaw(
+                        State.settings.lang === 'ar' 
+                            ? '⚠️ تم تفعيل الوضع القرمزي! النظام يتغير...' 
+                            : '⚠️ CRIMSON MODE ACTIVATED! System transforming...', 
+                        'fa-skull'
+                    );
+                    if (typeof confetti !== 'undefined') {
+                        confetti({ 
+                            particleCount: 200, 
+                            spread: 100, 
+                            origin: { y: 0.5 }, 
+                            colors: ['#ff1a1a', '#000000', '#ffffff', '#ff0000'] 
+                        });
+                    }
+                }
+            } else {
+                document.body.classList.remove('crimson-mode');
+            }
+        }
+    };
+
+    // ==================== LOGIN ====================
+    const Login = {
+        init() {
+            const hasData = Storage.load();
+            if (hasData && State.player.nameAr) {
+                this.hide();
+                App.init();
+            } else {
+                this.show();
+            }
+        },
+        show() {
+            document.getElementById('loginModal').classList.add('active');
+            document.getElementById('mainApp').classList.add('hidden');
+        },
+        hide() {
+            document.getElementById('loginModal').classList.remove('active');
+            document.getElementById('mainApp').classList.remove('hidden');
+        },
+        setLang(lang) {
+            State.settings.lang = lang;
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        },
+        handleAvatar(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                State.player.avatar = ev.target.result;
+                document.getElementById('avatarPreview').innerHTML = `<img src="${ev.target.result}" alt="Avatar">`;
+            };
+            reader.readAsDataURL(file);
+        },
+        submit() {
+            const nameAr = document.getElementById('loginNameAr').value.trim();
+            const nameEn = document.getElementById('loginNameEn').value.trim();
+            const titleAr = document.getElementById('loginTitleAr').value.trim();
+            const titleEn = document.getElementById('loginTitleEn').value.trim();
+
+            if (!nameAr || !nameEn) {
+                Toast.showRaw('يرجى إدخال الاسم باللغتين | Please enter name in both languages', 'fa-exclamation-triangle');
+                return;
+            }
+
+            State.player.nameAr = nameAr;
+            State.player.nameEn = nameEn;
+            State.player.titleAr = titleAr || 'عاهل الظلال';
+            State.player.titleEn = titleEn || 'Shadow Monarch';
+
+            // Initialize stats if empty
+            if (!State.player.stats || Object.keys(State.player.stats).length === 0) {
+                INITIAL_STATS.forEach((s, i) => {
+                    State.player.stats[s] = { value: 10, name: s };
+                });
+            }
+            if (!State.player.skills || State.player.skills.length === 0) {
+                State.player.skills = JSON.parse(JSON.stringify(INITIAL_SKILLS));
+            }
+            if (!State.player.inventory) State.player.inventory = [];
+            if (!State.player.history) State.player.history = [];
+
+            Storage.save();
+            this.hide();
+            App.init();
+            Toast.show('activateSystem', 'fa-power-off');
+        }
+    };
+
+    // ==================== APP CONTROLS ====================
+    const App = {
+        init() {
+            if (State.settings.theme === 'light') document.body.classList.add('light-mode');
+            document.getElementById('themeIcon').className = State.settings.theme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+            document.getElementById('soundIcon').className = State.settings.sound ? 'fas fa-volume-up' : 'fas fa-volume-mute';
+            this.applyLang();
+            Timer.init();
+            Quotes.init();
+            LifeProtection.init();
+            DungeonLock.init();
+            BossSystem.init();
+            UI.updatePlayerDisplay();
+            UI.refresh();
+            Router.navigate('dashboard');
+            
+            // Check crimson mode on init
+            CrimsonMode.check(State.player.level);
+
+            document.getElementById('taskInput').addEventListener('keypress', e => {
+                if (e.key === 'Enter') Actions.addTask();
+            });
+
+            // Particles
+            for (let i = 0; i < 10; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.animationDuration = (20 + Math.random() * 20) + 's';
+                p.style.animationDelay = Math.random() * 20 + 's';
+                document.getElementById('particles').appendChild(p);
+            }
+
+            // Check alarm every minute
+            setInterval(() => Alarm.check(), 60000);
+        },
+        toggleLang() {
+            State.settings.lang = State.settings.lang === 'ar' ? 'en' : 'ar';
+            document.documentElement.lang = State.settings.lang;
+            document.documentElement.dir = State.settings.lang === 'ar' ? 'rtl' : 'ltr';
+            Storage.save();
+            this.applyLang();
+            UI.updatePlayerDisplay();
+            UI.refresh();
+            Toast.show('languageChanged', 'fa-language');
+        },
+        applyLang() {
+            const lang = State.settings.lang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang] && i18n[lang][key]) {
+                    const badges = el.querySelectorAll('.font-raj, .text-[10px], .text-xs, i');
+                    if (badges.length > 0 && el.children.length > 0) {
+                        for (const node of el.childNodes) {
+                            if (node.nodeType === 3 && node.textContent.trim()) {
+                                node.textContent = i18n[lang][key];
+                                break;
+                            }
+                        }
+                    } else {
+                        el.textContent = i18n[lang][key];
+                    }
+                }
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (i18n[lang] && i18n[lang][key]) el.placeholder = i18n[lang][key];
+            });
+            document.getElementById('langBtn').textContent = lang === 'ar' ? 'EN' : 'AR';
+        },
+        toggleTheme() {
+            State.settings.theme = State.settings.theme === 'dark' ? 'light' : 'dark';
+            document.body.classList.toggle('light-mode', State.settings.theme === 'light');
+            document.getElementById('themeIcon').className = State.settings.theme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+            Storage.save();
+            Toast.show('themeChanged', 'fa-palette');
+        },
+        toggleSound() {
+            State.settings.sound = !State.settings.sound;
+            document.getElementById('soundIcon').className = State.settings.sound ? 'fas fa-volume-up' : 'fas fa-volume-mute';
+            Storage.save();
+        }
+    };
+
+    // ==================== ROUTER ====================
+    const Router = {
+        navigate(view) {
+            const views = ['dashboard', 'all', 'active', 'boss', 'dungeons', 'inventory', 'store', 'charter', 'stats'];
+            views.forEach(v => {
+                const el = document.getElementById(v === 'all' || v === 'active' ? 'tasksView' : v + 'View');
+                if (el) el.classList.add('hidden');
+                const btn = document.getElementById('nav-' + v);
+                if (btn) {
+                    if (v === view) {
+                        btn.classList.add('bg-[var(--cyan)]/10', 'text-[var(--cyan)]', 'border', 'border-[var(--cyan)]');
+                        btn.classList.remove('text-[var(--text-secondary)]', 'text-[var(--danger)]', 'text-[var(--purple)]', 'text-[var(--gold)]', 'text-emerald-400');
+                    } else {
+                        btn.classList.remove('bg-[var(--cyan)]/10', 'text-[var(--cyan)]', 'border', 'border-[var(--cyan)]');
+                        if (v === 'boss') btn.classList.add('text-[var(--danger)]');
+                        else if (v === 'dungeons') btn.classList.add('text-[var(--purple)]');
+                        else if (v === 'inventory') btn.classList.add('text-[var(--cyan)]');
+                        else if (v === 'store') btn.classList.add('text-[var(--gold)]');
+                        else if (v === 'charter') btn.classList.add('text-emerald-400');
+                        else if (v === 'stats') btn.classList.add('text-[var(--purple)]');
+                        else btn.classList.add('text-[var(--text-secondary)]');
+                    }
+                }
+            });
+
+            if (view === 'all' || view === 'active') {
+                document.getElementById('tasksView').classList.remove('hidden');
+            } else {
+                const target = document.getElementById(view + 'View');
+                if (target) target.classList.remove('hidden');
+            }
+
+            document.getElementById('statsOverview').classList.toggle('hidden', view === 'stats' || view === 'charter');
+
+            if (view === 'boss') UI.renderBossView();
+            if (view === 'dungeons') UI.renderDungeons();
+            if (view === 'inventory') UI.renderInventory();
+            if (view === 'store') UI.renderStore();
+            if (view === 'charter') Charter.init();
+            if (view === 'stats') { UI.renderStats(); UI.renderSkills(); }
+            if (view === 'dashboard') UI.renderDashboard();
+            UI.refresh();
+        }
+    };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+    // ==================== UI ====================
+    const UI = {
+        updatePlayerDisplay() {
+            const lang = State.settings.lang;
+            const p = State.player;
+            document.getElementById('playerNameDisplay').textContent = lang === 'ar' ? (p.nameAr || 'Player') : (p.nameEn || 'Player');
+            document.getElementById('playerTitleDisplay').textContent = lang === 'ar' ? (p.titleAr || 'Shadow Monarch') : (p.titleEn || 'Shadow Monarch');
+            document.getElementById('playerSubtitle').textContent = lang === 'ar' ? (p.titleAr || 'عاهل الظلال') : (p.titleEn || 'Shadow Monarch');
+            
+            const avatar = document.getElementById('sidebarAvatar');
+            if (p.avatar) {
+                avatar.innerHTML = `<img src="${p.avatar}" class="w-full h-full object-cover" alt="avatar">`;
+            }
+            
+            // Enhanced rank calculation for 5000 levels
+            const rankIndex = Math.min(Math.floor((p.level - 1) / 500), RANKS.length - 1);
+            const rank = RANKS[rankIndex];
+            document.getElementById('rankBadge').textContent = rank + '-RANK';
+            document.getElementById('currentLevel').textContent = p.level;
+            document.getElementById('headerLevel').textContent = 'Lv. ' + p.level;
+            document.getElementById('xpText').textContent = `${p.xp} / ${p.xpToNext}`;
+            document.getElementById('xpBar').style.width = (p.xp / p.xpToNext * 100) + '%';
+            
+            document.getElementById('stat-authority').textContent = p.level * 10 + Object.values(p.stats || {}).reduce((a, s) => a + (s.value || 0), 0);
+            document.getElementById('stat-gold').textContent = p.gold;
+            document.getElementById('goldDisplay').textContent = p.gold;
+            document.getElementById('storeGold').textContent = p.gold;
+            document.getElementById('stat-points').textContent = p.statPoints;
+            document.getElementById('stat-totalxp').textContent = p.xp + (p.level - 1) * 100;
+            
+            const total = State.tasks.length || 1;
+            const completed = State.tasks.filter(t => t.completed).length;
+            document.getElementById('stat-lethality').textContent = Math.round((completed / total) * 100) + '%';
+        },
+        refresh() {
+            this.updatePlayerDisplay();
+            this.renderTasks();
+            this.updateCounts();
+            this.renderDashboard();
+        },
+        updateCounts() {
+            document.getElementById('cnt-all').textContent = State.tasks.length;
+            document.getElementById('cnt-active').textContent = State.tasks.filter(t => !t.completed).length;
+            document.getElementById('cnt-boss').textContent = State.tasks.filter(t => t.isBoss && !t.completed).length;
+            document.getElementById('cnt-dungeons').textContent = State.tasks.filter(t => t.type === 'urgent' && !t.completed).length;
+            document.getElementById('cnt-inventory').textContent = (State.player.inventory || []).length;
+            document.getElementById('cnt-store').textContent = STORE_ITEMS.length;
+        },
+        renderTasks() {
+            const container = document.getElementById('taskContainer');
+            container.innerHTML = '';
+            
+            let filtered = State.tasks;
+            if (State.currentFilter === 'active') filtered = filtered.filter(t => !t.completed);
+            if (State.questTypeFilter !== 'all') filtered = filtered.filter(t => t.type === State.questTypeFilter);
+            
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="text-center py-10 text-[var(--text-secondary)] text-sm">${State.settings.lang === 'ar' ? 'لا توجد مهام' : 'No tasks available'}</div>`;
+                return;
+            }
+            
+            filtered.forEach(task => {
+                const div = document.createElement('div');
+                div.className = `system-panel p-4 flex items-center gap-3 task-card ${task.completed ? 'completed' : ''} ${task.isBoss ? 'boss-task-epic' : ''}`;
+                
+                const priorityColors = { high: 'text-red-400', medium: 'text-amber-400', low: 'text-emerald-400' };
+                const typeLabels = { daily: 'يومية', main: 'رئيسية', urgent: 'عاجلة', side: 'جانبية' };
+                const typeLabelsEn = { daily: 'Daily', main: 'Main', urgent: 'Urgent', side: 'Side' };
+                
+                div.innerHTML = `
+                    <button onclick="Actions.toggleTask(${task.id})" class="w-6 h-6 rounded border-2 ${task.completed ? 'bg-[var(--success)] border-[var(--success)]' : 'border-[var(--cyan)]'} flex items-center justify-center transition-all hover:scale-110">
+                        ${task.completed ? '<i class="fas fa-check text-white text-xs"></i>' : ''}
+                    </button>
+                    <div class="flex-grow">
+                        <div class="font-bold text-[var(--text-primary)] ${task.completed ? 'line-through opacity-50' : ''}">${task.text}</div>
+                        <div class="flex gap-2 mt-1">
+                            <span class="text-[10px] px-2 py-0.5 rounded bg-[var(--cyan)]/10 text-[var(--cyan)] font-raj">${State.settings.lang === 'ar' ? typeLabels[task.type] : typeLabelsEn[task.type]}</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded bg-black/30 ${priorityColors[task.priority]} font-raj">${task.priority.toUpperCase()}</span>
+                            ${task.isBoss ? '<span class="text-[10px] px-2 py-0.5 rounded bg-red-500/10 text-red-400 font-raj">BOSS</span>' : ''}
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs font-raj text-[var(--gold)]">+${task.xp} XP</span>
+                        <button onclick="Actions.deleteTask(${task.id})" class="text-red-400 hover:text-red-300 transition-colors w-8 h-8 flex items-center justify-center rounded hover:bg-red-500/10">
+                            <i class="fas fa-trash text-xs"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        },
+        renderBossView() {
+            const container = document.getElementById('bossContainer');
+            const bosses = State.tasks.filter(t => t.isBoss);
+            container.innerHTML = '';
+            if (bosses.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-[var(--text-secondary)] text-sm">${State.settings.lang === 'ar' ? 'لا توجد مهام زعيم' : 'No boss quests'}</div>`;
+                return;
+            }
+            bosses.forEach(task => {
+                const div = document.createElement('div');
+                div.className = 'system-panel system-panel-red p-4 dungeon-card boss-task-epic';
+                div.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-skull text-red-500 text-xl"></i>
+                            <div>
+                                <div class="font-bold text-[var(--text-primary)] ${task.completed ? 'line-through opacity-50' : ''}">${task.text}</div>
+                                <div class="text-xs text-red-400 font-raj">BOSS QUEST • ${task.priority.toUpperCase()}</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm font-raj text-[var(--gold)]">+${task.xp * 2} XP</span>
+                            <button onclick="Actions.toggleTask(${task.id})" class="sl-btn px-3 py-1 rounded text-xs ${task.completed ? 'opacity-50' : ''}">
+                                ${task.completed ? 'Completed' : 'Complete'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        },
+        renderDungeons() {
+            const container = document.getElementById('dungeonsContainer');
+            const dungeons = State.tasks.filter(t => t.type === 'urgent' && !t.isBoss);
+            container.innerHTML = '';
+            if (dungeons.length === 0) {
+                container.innerHTML = `<div class="col-span-2 text-center py-8 text-[var(--text-secondary)] text-sm">${State.settings.lang === 'ar' ? 'لا توجد زنازن فورية' : 'No instant dungeons'}</div>`;
+                return;
+            }
+            dungeons.forEach(task => {
+                const div = document.createElement('div');
+                div.className = 'system-panel p-4 dungeon-card';
+                div.innerHTML = `
+                    <div class="flex items-center gap-3 mb-2">
+                        <i class="fas fa-dungeon text-[var(--purple)] text-lg"></i>
+                        <div class="font-bold text-[var(--text-primary)] ${task.completed ? 'line-through opacity-50' : ''}">${task.text}</div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-[var(--purple)] font-raj">URGENT • ${task.priority.toUpperCase()}</span>
+                        <div class="flex gap-2">
+                            <span class="text-xs font-raj text-[var(--gold)]">+${task.xp} XP</span>
+                            <button onclick="Actions.toggleTask(${task.id})" class="text-[var(--cyan)] hover:text-white text-xs">
+                                <i class="fas ${task.completed ? 'fa-undo' : 'fa-check'}"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        },
+        renderInventory() {
+            const container = document.getElementById('inventoryContainer');
+            const items = State.player.inventory || [];
+            document.getElementById('inventoryCount').textContent = items.length + ' / ∞';
+            container.innerHTML = '';
+            if (items.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-8 text-[var(--text-secondary)] text-sm">${State.settings.lang === 'ar' ? 'المخزون فارغ' : 'Inventory empty'}</div>`;
+                return;
+            }
+            items.forEach((item, idx) => {
+                const div = document.createElement('div');
+                div.className = 'system-panel p-3 inv-item text-center';
+                div.innerHTML = `
+                    <i class="fas ${item.icon} text-2xl text-[var(--cyan)] mb-2"></i>
+                    <div class="font-bold text-sm text-[var(--text-primary)]">${State.settings.lang === 'ar' ? (item.nameAr || item.name) : item.name}</div>
+                    <div class="text-[10px] text-[var(--text-secondary)]">${State.settings.lang === 'ar' ? (item.descAr || item.desc) : item.desc}</div>
+                `;
+                container.appendChild(div);
+            });
+        },
+        renderStore() {
+            const container = document.getElementById('storeContainer');
+            container.innerHTML = '';
+            STORE_ITEMS.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'system-panel p-3 store-item text-center';
+                div.onclick = () => Store.buy(item);
+                div.innerHTML = `
+                    <i class="fas ${item.icon} text-2xl text-[var(--cyan)] mb-2"></i>
+                    <div class="font-bold text-sm text-[var(--text-primary)]">${State.settings.lang === 'ar' ? item.nameAr : item.name}</div>
+                    <div class="text-[10px] text-[var(--text-secondary)] mb-2">${State.settings.lang === 'ar' ? item.descAr : item.desc}</div>
+                    <div class="price-tag font-raj font-bold text-[var(--gold)] text-sm">${item.price} GOLD</div>
+                `;
+                container.appendChild(div);
+            });
+        },
+        renderStats() {
+            const grid = document.getElementById('statsGrid');
+            grid.innerHTML = '';
+            const stats = State.player.stats || {};
+            Object.entries(stats).forEach(([key, stat]) => {
+                const div = document.createElement('div');
+                div.className = 'stat-card';
+                div.innerHTML = `
+                    <div class="text-[10px] text-[var(--text-secondary)] mb-1">${key}</div>
+                    <div class="stat-val">${stat.value}</div>
+                    <button onclick="Actions.upgradeStat('${key}')" class="mt-1 text-[10px] text-[var(--cyan)] hover:text-white transition-colors ${State.player.statPoints > 0 ? '' : 'opacity-30 pointer-events-none'}">+ UPGRADE</button>
+                `;
+                grid.appendChild(div);
+            });
+            document.getElementById('availableStatPoints').textContent = State.player.statPoints;
+
+            // Draw Sovereign Stats Chart
+            setTimeout(() => StatsChart.draw(), 100);
+        },
+        renderSkills() {
+            const container = document.getElementById('skillsContainer');
+            container.innerHTML = '';
+            const skills = State.player.skills || [];
+            skills.forEach(skill => {
+                const pct = (skill.level / skill.max) * 100;
+                const div = document.createElement('div');
+                div.className = 'system-panel p-3';
+                div.innerHTML = `
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="font-bold text-sm text-[var(--text-primary)]">${skill.name}</span>
+                        <span class="text-xs font-raj text-[var(--purple)]">Lv. ${skill.level} / ${skill.max}</span>
+                    </div>
+                    <div class="h-2 bg-black/40 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-[var(--purple)] to-[var(--cyan)] transition-all" style="width: ${pct}%"></div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        },
+        renderDashboard() {
+            const today = new Date().toDateString();
+            const todayTasks = State.tasks.filter(t => new Date(t.created).toDateString() === today);
+            const completed = todayTasks.filter(t => t.completed).length;
+            const pending = todayTasks.filter(t => !t.completed).length;
+            const bosses = todayTasks.filter(t => t.isBoss && !t.completed).length;
+            
+            document.getElementById('dashCompleted').textContent = completed;
+            document.getElementById('dashPending').textContent = pending;
+            document.getElementById('dashBoss').textContent = bosses;
+            document.getElementById('dashNextLevel').textContent = (State.player.xpToNext - State.player.xp) + ' XP';
+            
+            const rankIndex = Math.min(Math.floor((State.player.level - 1) / 500), RANKS.length - 1);
+            const rank = RANKS[rankIndex];
+            document.getElementById('dashRank').textContent = rank + '-RANK';
+            
+            const activity = document.getElementById('dashboardActivity');
+            const history = (State.player.history || []).slice(-5).reverse();
+            if (history.length === 0) {
+                activity.innerHTML = `<div class="text-sm text-[var(--text-secondary)] text-center py-4">${State.settings.lang === 'ar' ? 'لا يوجد نشاط حتى الآن' : 'No activity yet'}</div>`;
+            } else {
+                activity.innerHTML = history.map(h => `
+                    <div class="flex items-center gap-2 text-sm p-2 rounded bg-black/20 border border-[var(--border)]">
+                        <i class="fas ${h.icon} text-[var(--cyan)] text-xs"></i>
+                        <span class="text-[var(--text-primary)]">${h.text}</span>
+                        <span class="text-[10px] text-[var(--text-secondary)] ml-auto font-raj">${new Date(h.time).toLocaleTimeString()}</span>
+                    </div>
+                `).join('');
+            }
+        },
+        openTimerSettings() {
+            document.getElementById('timerModal').classList.add('active');
+        },
+        closeTimerSettings() {
+            document.getElementById('timerModal').classList.remove('active');
+        }
+    };
+
+    // ==================== ACTIONS ====================
+    const Actions = {
+        addTask() {
+            const input = document.getElementById('taskInput');
+            const text = input.value.trim();
+            if (!text) return;
+            
+            const type = document.getElementById('questTypeSelect').value;
+            const priority = document.getElementById('prioritySelect').value;
+            const isBoss = document.getElementById('bossCheck').checked;
+            
+            // XP halved as requested
+            const xpMap = { high: 25, medium: 15, low: 8 };
+            const xp = isBoss ? xpMap[priority] * 2 : xpMap[priority];
+            
+            const task = {
+                id: Date.now(),
+                text,
+                type,
+                priority,
+                isBoss,
+                completed: false,
+                xp,
+                created: Date.now()
+            };
+            
+            State.tasks.push(task);
+            input.value = '';
+            document.getElementById('bossCheck').checked = false;
+            
+            this.addHistory('taskAdded', 'fa-plus', text);
+            UI.refresh();
+            Toast.show('taskAdded', 'fa-plus');
+            Storage.save();
+        },
+        toggleTask(id) {
+            const task = State.tasks.find(t => t.id === id);
+            if (!task) return;
+            task.completed = !task.completed;
+            
+            if (task.completed) {
+                State.player.xp += task.xp;
+                State.player.gold += Math.floor(task.xp / 2);
+                this.addHistory('taskCompleted', 'fa-check', task.text + ' (+ ' + task.xp + ' XP)');
+                Toast.showRaw(`+${task.xp} XP | +${Math.floor(task.xp / 2)} GOLD`, 'fa-trophy');
+                
+                // Check level up with 5000 max
+                if (State.player.xp >= State.player.xpToNext) {
+                    State.player.xp -= State.player.xpToNext;
+                    State.player.level++;
+                    
+                    // Check for difficulty warning every 50 levels
+                    Difficulty.check(State.player.level);
+                    
+                    // Check for crimson mode at level 1000
+                    CrimsonMode.check(State.player.level);
+                    
+                    // Progressive XP scaling (harder leveling)
+                    State.player.xpToNext = Math.floor(State.player.xpToNext * (1.15 + (State.player.level / 1000)));
+                    State.player.statPoints += 3;
+                    Milestone.show(State.player.level);
+                }
+            }
+            
+            UI.refresh();
+            Storage.save();
+        },
+        deleteTask(id) {
+            State.tasks = State.tasks.filter(t => t.id !== id);
+            this.addHistory('taskDeleted', 'fa-trash');
+            UI.refresh();
+            Toast.show('taskDeleted', 'fa-trash');
+            Storage.save();
+        },
+        filterQuestType(type) {
+            State.questTypeFilter = type;
+            document.querySelectorAll('.quest-filter').forEach(btn => {
+                if (btn.dataset.filter === type) {
+                    btn.classList.add('active', 'bg-[var(--cyan)]/10', 'text-[var(--cyan)]', 'border-[var(--cyan)]');
+                    btn.classList.remove('text-[var(--text-secondary)]');
+                } else {
+                    btn.classList.remove('active', 'bg-[var(--cyan)]/10', 'text-[var(--cyan)]', 'border-[var(--cyan)]');
+                    btn.classList.add('text-[var(--text-secondary)]');
+                }
+            });
+            UI.renderTasks();
+        },
+        upgradeStat(key) {
+            if (State.player.statPoints <= 0) return;
+            if (!State.player.stats[key]) return;
+            State.player.stats[key].value++;
+            State.player.statPoints--;
+            UI.renderStats();
+            Storage.save();
+            Toast.showRaw(`${key} +1`, 'fa-arrow-up');
+        },
+        addHistory(key, icon, text) {
+            if (!State.player.history) State.player.history = [];
+            const msg = text || (i18n[State.settings.lang][key] || key);
+            State.player.history.push({ text: msg, icon, time: Date.now() });
+            if (State.player.history.length > 20) State.player.history.shift();
+        }
+    };
+
+    // ==================== TIMER ====================
+    const Timer = {
+        init() {
+            this.updateDisplay();
+            setInterval(() => this.tick(), 1000);
+        },
+        tick() {
+            if (State.timer.running) {
+                State.timer.seconds--;
+                if (State.timer.seconds <= 0) {
+                    this.finish();
+                }
+            }
+            this.updateDisplay();
+        },
+        toggle() {
+            if (State.timer.running) {
+                State.timer.running = false;
+                document.getElementById('timerBtn').innerHTML = '▶';
+                document.getElementById('timerStatus').textContent = 'PAUSED';
+                Toast.show('timerPaused', 'fa-pause');
+            } else {
+                if (State.timer.seconds <= 0) State.timer.seconds = 25 * 60;
+                State.timer.running = true;
+                document.getElementById('timerBtn').innerHTML = '⏸';
+                document.getElementById('timerStatus').textContent = 'RUNNING';
+                Toast.show('timerStarted', 'fa-play');
+            }
+        },
+        reset() {
+            State.timer.running = false;
+            State.timer.seconds = 25 * 60;
+            document.getElementById('timerBtn').innerHTML = '▶';
+            document.getElementById('timerStatus').textContent = 'IDLE';
+            this.updateDisplay();
+        },
+        finish() {
+            State.timer.running = false;
+            State.timer.seconds = 0;
+            document.getElementById('timerBtn').innerHTML = '▶';
+            document.getElementById('timerStatus').textContent = 'FINISHED';
+            Toast.show('timerFinished', 'fa-bell');
+            if (typeof confetti !== 'undefined') {
+                confetti({ particleCount: 80, spread: 70, origin: { y: 0.7 } });
+            }
+        },
+        saveSettings() {
+            const h = parseInt(document.getElementById('inputHours').value) || 0;
+            const m = parseInt(document.getElementById('inputMinutes').value) || 0;
+            const s = parseInt(document.getElementById('inputSeconds').value) || 0;
+            State.timer.seconds = h * 3600 + m * 60 + s;
+            const dungeonLock = document.getElementById('dungeonLockToggle').checked;
+            DungeonLock.toggle(dungeonLock);
+            this.updateDisplay();
+            UI.closeTimerSettings();
+        },
+        updateDisplay() {
+            const h = Math.floor(State.timer.seconds / 3600);
+            const m = Math.floor((State.timer.seconds % 3600) / 60);
+            const s = State.timer.seconds % 60;
+            document.getElementById('timerDisplay').textContent = 
+                `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+    };
+
+    // ==================== ALARM ====================
+    const Alarm = {
+        toggleSection() {
+            document.getElementById('alarmSection').classList.toggle('hidden');
+        },
+        set() {
+            const val = document.getElementById('alarmInput').value;
+            if (!val) return;
+            State.alarm.time = val;
+            State.alarm.active = true;
+            document.getElementById('alarmSection').classList.add('hidden');
+            document.getElementById('alarmActive').classList.remove('hidden');
+            document.getElementById('alarmTimeDisplay').textContent = val;
+            Toast.show('alarmSet', 'fa-bell');
+            Storage.save();
+        },
+        clear() {
+            State.alarm.time = null;
+            State.alarm.active = false;
+            document.getElementById('alarmSection').classList.add('hidden');
+            document.getElementById('alarmActive').classList.add('hidden');
+            Storage.save();
+        },
+        check() {
+            if (!State.alarm.active || !State.alarm.time) return;
+            const now = new Date();
+            const current = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+            if (current === State.alarm.time) {
+                document.getElementById('alarmActive').classList.add('alarm-ringing');
+                Toast.showRaw('⏰ ' + (State.settings.lang === 'ar' ? 'المنبه يرن!' : 'Alarm ringing!'), 'fa-bell');
+                setTimeout(() => document.getElementById('alarmActive').classList.remove('alarm-ringing'), 60000);
+            }
+        }
+    };
+
+    // ==================== STORE ====================
+    const Store = {
+        buy(item) {
+            if (State.player.gold < item.price) {
+                Toast.showRaw(State.settings.lang === 'ar' ? 'ذهب غير كافٍ!' : 'Not enough gold!', 'fa-coins');
+                return;
+            }
+            State.player.gold -= item.price;
+            if (!State.player.inventory) State.player.inventory = [];
+            State.player.inventory.push(item);
+            UI.refresh();
+            Storage.save();
+            Toast.showRaw(`-${item.price} GOLD | ${State.settings.lang === 'ar' ? 'تم الشراء' : 'Purchased'}: ${State.settings.lang === 'ar' ? item.nameAr : item.name}`, 'fa-shopping-cart');
+        },
+        buyBlessedBox() {
+            if (State.player.gold < 500) {
+                Toast.showRaw(State.settings.lang === 'ar' ? 'ذهب غير كافٍ!' : 'Not enough gold!', 'fa-coins');
+                return;
+            }
+            State.player.gold -= 500;
+            const rewards = [
+                { name: 'Focus Crystal', nameAr: 'بلورة التركيز', desc: '2x focus for 1 hour', descAr: 'ضعف التركيز لساعة', icon: 'fa-gem' },
+                { name: 'Time Shard', nameAr: 'شظية الوقت', desc: 'Pause timer anytime', descAr: 'إيقاف المؤقت في أي وقت', icon: 'fa-clock' },
+                { name: 'Wisdom Orb', nameAr: 'كرة الحكمة', desc: '+50 XP', descAr: '+50 خبرة', icon: 'fa-star' }
+            ];
+            const reward = rewards[Math.floor(Math.random() * rewards.length)];
+            if (!State.player.inventory) State.player.inventory = [];
+            State.player.inventory.push(reward);
+            if (reward.name === 'Wisdom Orb') {
+                State.player.xp += 50;
+                if (State.player.xp >= State.player.xpToNext) {
+                    State.player.xp -= State.player.xpToNext;
+                    State.player.level++;
+                    Difficulty.check(State.player.level);
+                    CrimsonMode.check(State.player.level);
+                    State.player.xpToNext = Math.floor(State.player.xpToNext * (1.15 + (State.player.level / 1000)));
+                    State.player.statPoints += 3;
+                    Milestone.show(State.player.level);
+                }
+            }
+            UI.refresh();
+            Storage.save();
+            Toast.showRaw(`Blessed Box: ${State.settings.lang === 'ar' ? reward.nameAr : reward.name}!`, 'fa-box-open');
+            if (typeof confetti !== 'undefined') confetti({ particleCount: 100, spread: 80, colors: ['#ffd700', '#10b981', '#00f0ff'] });
+        },
+        buyCursedBox() {
+            if (State.player.gold < 300) {
+                Toast.showRaw(State.settings.lang === 'ar' ? 'ذهب غير كافٍ!' : 'Not enough gold!', 'fa-coins');
+                return;
+            }
+            State.player.gold -= 300;
+            const curses = [
+                { name: 'Hard Task', nameAr: 'مهمة صعبة', desc: 'Add 3 boss quests', descAr: 'أضف 3 مهام زعيم', icon: 'fa-skull' },
+                { name: 'Cold Shower', nameAr: 'دش بارد', desc: 'No rewards for 1 hour', descAr: 'لا مكافآت لمدة ساعة', icon: 'fa-snowflake' },
+                { name: 'Study Debt', nameAr: 'دين دراسي', desc: '2x study time today', descAr: 'ضعف وقت الدراسة اليوم', icon: 'fa-book' }
+            ];
+            const curse = curses[Math.floor(Math.random() * curses.length)];
+            if (!State.player.inventory) State.player.inventory = [];
+            State.player.inventory.push(curse);
+            UI.refresh();
+            Storage.save();
+            Toast.showRaw(`Cursed Box: ${State.settings.lang === 'ar' ? curse.nameAr : curse.name}!`, 'fa-skull');
+        }
+    };
+
+    // ==================== MILESTONE ====================
+    const Milestone = {
+        show(level) {
+            document.getElementById('milestoneOldLevel').textContent = level - 1;
+            document.getElementById('milestoneLevelText').textContent = level;
+            const msgs = [
+                { ar: 'لقد ارتقيت إلى مستوى أعلى. النظام يتطور.', en: 'You have ascended. The system evolves.' },
+                { ar: 'قوة جديدة تتدفق في جسدك. استمر في النمو.', en: 'New power flows within you. Keep growing.' },
+                { ar: 'العالم يتغير مع ارتقائك. لا توقف.', en: 'The world changes as you ascend. Do not stop.' }
+            ];
+            const msg = msgs[Math.floor(Math.random() * msgs.length)];
+            document.getElementById('milestoneMessage').textContent = State.settings.lang === 'ar' ? msg.ar : msg.en;
+            document.getElementById('levelUpModal').classList.add('active');
+            document.getElementById('levelBurst').style.display = 'block';
+            setTimeout(() => document.getElementById('levelBurst').style.display = 'none', 2000);
+            if (typeof confetti !== 'undefined') {
+                confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 }, colors: ['#00f0ff', '#9d4edd', '#ffd700', '#10b981'] });
+            }
+        },
+        hide() {
+            document.getElementById('levelUpModal').classList.remove('active');
+        }
+    };
+
+    // ==================== QUOTES ====================
+    const Quotes = {
+        init() {
+            this.rotate();
+            setInterval(() => this.rotate(), 30000);
+        },
+        rotate() {
+            const q = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+            const el = document.getElementById('motivationalQuote');
+            el.style.opacity = '0';
+            setTimeout(() => {
+                el.textContent = State.settings.lang === 'ar' ? q.ar : q.en;
+                el.style.opacity = '1';
+            }, 700);
+        }
+    };
+
+    // ==================== TOAST ====================
+    const Toast = {
+        show(key, icon = 'fa-info-circle') {
+            const text = i18n[State.settings.lang][key] || key;
+            this.showRaw(text, icon);
+        },
+        showRaw(text, icon = 'fa-info-circle') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<i class="fas ${icon}"></i><span>${text}</span>`;
+            container.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.add('show'));
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+    };
+
+    // ==================== LIFE PROTECTION ====================
+    const LifeProtection = {
+        init() {
+            this.check();
+            setInterval(() => this.check(), 60000);
+        },
+        check() {
+            const urgent = State.tasks.filter(t => t.type === 'urgent' && !t.completed).length;
+            const panel = document.getElementById('lifeProtectionPanel');
+            if (urgent > 3) {
+                panel.classList.remove('hidden');
+            } else {
+                panel.classList.add('hidden');
+            }
+        }
+    };
+
+    // ==================== CLOCK ====================
+    function updateClock() {
+        const now = new Date();
+        document.getElementById('mainClock').textContent = now.toLocaleTimeString('en-US', { hour12: false });
+        document.getElementById('mainDate').textContent = now.toLocaleDateString(State.settings.lang === 'ar' ? 'ar-SA' : 'en-US');
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // ==================== CHARTER ANIMATIONS ====================
+    const Charter = {
+        initialized: false,
+        init() {
+            if (this.initialized) return;
+            const sections = document.querySelectorAll('.charter-section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const delay = entry.target.dataset.delay || 0;
+                        setTimeout(() => entry.target.classList.add('visible'), delay);
+                    }
+                });
+            }, { threshold: 0.1 });
+            sections.forEach(section => {
+                section.classList.remove('visible');
+                observer.observe(section);
+            });
+            this.initialized = true;
+        }
+    };
+
+
+    // ==================== AUDIO SYSTEM ====================
+    const AudioSys = {
+        ctx: null,
+        init() {
+            if (!this.ctx) {
+                this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        },
+        playEpicFanfare() {
+            if (!State.settings.sound) return;
+            this.init();
+            const now = this.ctx.currentTime;
+            const notes = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50, 1318.51];
+            notes.forEach((freq, i) => {
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.type = i < 4 ? 'sawtooth' : 'square';
+                osc.frequency.value = freq;
+                const t = now + i * 0.12;
+                gain.gain.setValueAtTime(0, t);
+                gain.gain.linearRampToValueAtTime(0.12, t + 0.05);
+                gain.gain.exponentialRampToValueAtTime(0.01, t + 0.5);
+                osc.start(t);
+                osc.stop(t + 0.6);
+            });
+            // Bass drum
+            const osc2 = this.ctx.createOscillator();
+            const gain2 = this.ctx.createGain();
+            osc2.connect(gain2);
+            gain2.connect(this.ctx.destination);
+            osc2.type = 'sine';
+            osc2.frequency.setValueAtTime(150, now);
+            osc2.frequency.exponentialRampToValueAtTime(40, now + 0.15);
+            gain2.gain.setValueAtTime(0.3, now);
+            gain2.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+            osc2.start(now);
+            osc2.stop(now + 0.2);
+        },
+        playWarning() {
+            if (!State.settings.sound) return;
+            this.init();
+            const now = this.ctx.currentTime;
+            for (let i = 0; i < 3; i++) {
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.type = 'sawtooth';
+                osc.frequency.value = 180 - i * 30;
+                const t = now + i * 0.25;
+                gain.gain.setValueAtTime(0.15, t);
+                gain.gain.exponentialRampToValueAtTime(0.01, t + 0.3);
+                osc.start(t);
+                osc.stop(t + 0.3);
+            }
+        },
+        playBossSlash() {
+            if (!State.settings.sound) return;
+            this.init();
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(800, now);
+            osc.frequency.exponentialRampToValueAtTime(100, now + 0.4);
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+            osc.start(now);
+            osc.stop(now + 0.4);
+        }
+    };
+
+    // ==================== DUNGEON LOCK SYSTEM ====================
+    const DungeonLock = {
+        active: false,
+        penalty: 100,
+        init() {
+            document.addEventListener('visibilitychange', () => this.handleVisibility());
+            window.addEventListener('blur', () => {
+                if (this.active && State.timer.running) {
+                    setTimeout(() => {
+                        if (!document.hasFocus() && State.timer.running && this.active) {
+                            this.triggerPenalty('FOCUS_LOST');
+                        }
+                    }, 800);
+                }
+            });
+        },
+        handleVisibility() {
+            if (this.active && document.hidden && State.timer.running) {
+                this.triggerPenalty('TAB_HIDDEN');
+            }
+        },
+        triggerPenalty(reason) {
+            if (State.timer.running) Timer.toggle();
+            State.player.xp = Math.max(0, State.player.xp - this.penalty);
+            this.showOverlay(reason);
+            AudioSys.playWarning();
+            Toast.showRaw(`⚠ DUNGEON BREACHED! -${this.penalty} XP PENALTY`, 'fa-skull');
+            Storage.save();
+            UI.refresh();
+        },
+        showOverlay(reason) {
+            const overlay = document.getElementById('dungeonLockOverlay');
+            const msg = document.getElementById('dungeonLockMessage');
+            const reasonText = reason === 'TAB_HIDDEN' 
+                ? (State.settings.lang === 'ar' ? 'غادرت التبويب!' : 'You left the tab!')
+                : (State.settings.lang === 'ar' ? 'فقدت التركيز!' : 'Focus lost!');
+            msg.innerHTML = `${reasonText}<br>تم خصم ${this.penalty} XP كعقوبة.<br><span style="font-size:0.9rem;opacity:0.8;">-${this.penalty} XP penalty applied.</span>`;
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        },
+        hideOverlay() {
+            document.getElementById('dungeonLockOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+        },
+        toggle(enable) {
+            this.active = enable;
+            const timerPanel = document.querySelector('.system-panel:has(#timerDisplay)');
+            if (timerPanel) {
+                if (enable) timerPanel.classList.add('dungeon-lock-active');
+                else timerPanel.classList.remove('dungeon-lock-active');
+            }
+            if (enable) Toast.showRaw('🔒 DUNGEON LOCK ACTIVATED - Stay focused!', 'fa-lock');
+        }
+    };
+
+    // ==================== BOSS EPIC SYSTEM ====================
+    const BossSystem = {
+        multiplier: 5,
+        init() {
+            // Initialize boss system hooks
+        },
+        onComplete(task) {
+            if (!task.isBoss) return false;
+
+            // Calculate epic rewards
+            const epicXp = task.xp * this.multiplier;
+            const epicGold = Math.floor(epicXp / 2);
+
+            State.player.xp += epicXp;
+            State.player.gold += epicGold;
+
+            // Play epic audio
+            AudioSys.playEpicFanfare();
+            AudioSys.playBossSlash();
+
+            // Visual slash effect
+            const slash = document.createElement('div');
+            slash.className = 'boss-slash';
+            document.body.appendChild(slash);
+            setTimeout(() => slash.remove(), 1000);
+
+            // Confetti
+            if (typeof confetti !== 'undefined') {
+                setTimeout(() => {
+                    confetti({ particleCount: 300, spread: 120, origin: { y: 0.6 }, colors: ['#ff1a1a', '#ffd700', '#ff8c00', '#ffffff', '#ff4d4d'] });
+                }, 200);
+                setTimeout(() => {
+                    confetti({ particleCount: 200, spread: 100, origin: { y: 0.4 }, colors: ['#ffd700', '#ff1a1a'], shapes: ['circle'] });
+                }, 600);
+            }
+
+            // Show epic modal
+            this.showEpicModal(epicXp, epicGold);
+
+            // Check level up
+            if (State.player.xp >= State.player.xpToNext) {
+                State.player.xp -= State.player.xpToNext;
+                State.player.level++;
+                Difficulty.check(State.player.level);
+                CrimsonMode.check(State.player.level);
+                State.player.xpToNext = Math.floor(State.player.xpToNext * (1.15 + (State.player.level / 1000)));
+                State.player.statPoints += 5; // Extra points for boss
+                Milestone.show(State.player.level);
+            }
+
+            return true;
+        },
+        showEpicModal(xp, gold) {
+            document.getElementById('bossEpicXp').textContent = '+' + xp + ' XP';
+            document.getElementById('bossEpicGold').textContent = '+' + gold + ' GOLD';
+            const msgs = [
+                { ar: 'النظام يعترف بقوتك. لقد هزمت زعيماً عظيماً.', en: 'The system acknowledges your power. You have defeated a great boss.' },
+                { ar: 'زعيم سقط أمام إرادتك. استمر في الصعود.', en: 'A boss has fallen before your will. Keep ascending.' },
+                { ar: 'قوة مذهلة! النظام يُعيد حساباته.', en: 'Amazing power! The system is recalculating.' }
+            ];
+            const msg = msgs[Math.floor(Math.random() * msgs.length)];
+            document.getElementById('bossEpicMessage').textContent = State.settings.lang === 'ar' ? msg.ar : msg.en;
+            document.getElementById('bossEpicModal').classList.add('active');
+        },
+        hideEpic() {
+            document.getElementById('bossEpicModal').classList.remove('active');
+        }
+    };
+
+    // ==================== SOVEREIGN STATS CHART ====================
+    const StatsChart = {
+        draw() {
+            const canvas = document.getElementById('statsCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.scale(dpr, dpr);
+
+            const w = rect.width;
+            const h = rect.height;
+            const padding = { top: 40, bottom: 50, left: 50, right: 20 };
+            const chartW = w - padding.left - padding.right;
+            const chartH = h - padding.top - padding.bottom;
+
+            const stats = [
+                { key: 'الذكاء', label: 'AI', color: '#00f0ff', glow: 'rgba(0,240,255,0.5)' },
+                { key: 'الإرادة', label: 'Cyber', color: '#9d4edd', glow: 'rgba(157,78,221,0.5)' },
+                { key: 'القوة البدنية', label: 'Strength', color: '#ef4444', glow: 'rgba(239,68,68,0.5)' },
+                { key: 'التركيز', label: 'Focus', color: '#ffd700', glow: 'rgba(255,215,0,0.5)' }
+            ];
+
+            const values = stats.map(s => {
+                const base = (State.player.stats[s.key]?.value || 10);
+                const bonus = State.player.level * 0.8;
+                return base + bonus;
+            });
+            const maxVal = Math.max(...values, 100) * 1.1;
+
+            ctx.clearRect(0, 0, w, h);
+
+            // Background grid
+            ctx.strokeStyle = 'rgba(0,240,255,0.08)';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 5; i++) {
+                const y = padding.top + chartH - (i * chartH / 5);
+                ctx.beginPath(); ctx.moveTo(padding.left, y); ctx.lineTo(w - padding.right, y); ctx.stroke();
+                ctx.fillStyle = 'rgba(148,163,184,0.5)';
+                ctx.font = '10px Rajdhani';
+                ctx.textAlign = 'right';
+                ctx.fillText(Math.round(maxVal * i / 5), padding.left - 8, y + 3);
+            }
+
+            // Bars
+            const barW = chartW / stats.length * 0.55;
+            const gap = chartW / stats.length;
+
+            stats.forEach((stat, i) => {
+                const val = values[i];
+                const barH = (val / maxVal) * chartH;
+                const x = padding.left + i * gap + (gap - barW) / 2;
+                const y = padding.top + chartH - barH;
+
+                // Glow
+                ctx.shadowColor = stat.glow;
+                ctx.shadowBlur = 25;
+
+                // Gradient
+                const grad = ctx.createLinearGradient(0, y + barH, 0, y);
+                grad.addColorStop(0, stat.color + '20');
+                grad.addColorStop(0.5, stat.color + '80');
+                grad.addColorStop(1, stat.color);
+
+                ctx.fillStyle = grad;
+                ctx.fillRect(x, y, barW, barH);
+
+                ctx.shadowBlur = 0;
+
+                // Top cap
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(x, y, barW, 2);
+
+                // Value on top
+                ctx.fillStyle = stat.color;
+                ctx.font = 'bold 13px Rajdhani';
+                ctx.textAlign = 'center';
+                ctx.shadowColor = stat.glow;
+                ctx.shadowBlur = 10;
+                ctx.fillText(Math.floor(val), x + barW/2, y - 8);
+                ctx.shadowBlur = 0;
+
+                // Label
+                ctx.fillStyle = '#e2e8f0';
+                ctx.font = 'bold 11px Cairo';
+                ctx.fillText(stat.label, x + barW/2, padding.top + chartH + 20);
+            });
+        }
+    };
+
+    // ==================== INIT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+        Login.init();
+    });
+    function switchTab(lang) {
+    const arFields = document.getElementById('arabicFields');
+    const enFields = document.getElementById('englishFields');
+    const tabAr = document.getElementById('tabBtnAr');
+    const tabEn = document.getElementById('tabBtnEn');
+
+    if (lang === 'ar') {
+        arFields.classList.remove('hidden');
+        enFields.classList.add('hidden');
+        tabAr.className = "flex-1 py-1 text-xs font-bold rounded-md transition-all text-[var(--cyan)] bg-[var(--cyan)]/10 border border-[var(--cyan)]/20";
+        tabEn.className = "flex-1 py-1 text-xs font-bold rounded-md transition-all text-[var(--text-secondary)] hover:text-[var(--cyan)]";
+        if(typeof Login !== 'undefined' && Login.setLang) Login.setLang('ar');
+    } else {
+        arFields.classList.add('hidden');
+        enFields.classList.remove('hidden');
+        tabEn.className = "flex-1 py-1 text-xs font-bold rounded-md transition-all text-[var(--purple)] bg-[var(--purple)]/10 border border-[var(--purple)]/20";
+        tabAr.className = "flex-1 py-1 text-xs font-bold rounded-md transition-all text-[var(--text-secondary)] hover:text-[var(--purple)]";
+        if(typeof Login !== 'undefined' && Login.setLang) Login.setLang('en');
+    }
+}
+    </script>
+
+    <!-- ==================== DUNGEON LOCK OVERLAY ==================== -->
+    <div id="dungeonLockOverlay" class="dungeon-lock-overlay">
+        <div class="dungeon-lock-warning">
+            <i class="fas fa-lock"></i> DUNGEON BREACHED
+        </div>
+        <div class="dungeon-lock-sub" id="dungeonLockMessage">
+            لقد غادرت الزنزانة! تم خصم 100 XP كعقوبة.<br>
+            <span style="font-size:0.9rem;opacity:0.8;">You left the dungeon! -100 XP penalty applied.</span>
+        </div>
+        <div style="margin-top:2rem;display:flex;gap:1rem;">
+            <button onclick="DungeonLock.hideOverlay()" class="sl-btn px-8 py-3 text-sm font-bold" style="border-color:#ff1a1a;color:#ff1a1a;">
+                <i class="fas fa-shield-alt"></i> RETURN TO BATTLE
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== BOSS EPIC COMPLETION MODAL ==================== -->
+    <div id="bossEpicModal" class="modal-overlay">
+        <div class="modal-content boss-epic-modal" style="max-width: 550px;">
+            <div class="text-center">
+                <div class="font-raj text-[#ff1a1a] tracking-[0.5em] mb-2 font-bold text-sm system-notification">⚠ BOSS CLEARED ⚠</div>
+                <h2 class="font-raj text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-b from-[#ffd700] via-white to-[#ff1a1a] mb-2 drop-shadow-[0_0_20px_rgba(255,26,26,0.8)]">
+                    EPIC VICTORY
+                </h2>
+                <div class="text-[#ff6666] font-bold mb-4 tracking-widest text-base" data-i18n="bossEpicText">لقد هزمت الزعيم!</div>
+                <div class="flex justify-center items-center gap-4 mb-4">
+                    <div class="font-raj text-3xl text-[#ffd700] neon-gold" id="bossEpicXp">+500 XP</div>
+                    <span class="text-2xl text-[#ff1a1a]">⚔</span>
+                    <div class="font-raj text-3xl text-[#ffd700] neon-gold" id="bossEpicGold">+250 GOLD</div>
+                </div>
+                <div class="bg-black/50 border-l-4 border-[#ff1a1a] p-3 text-right mb-4 rounded-lg">
+                    <p id="bossEpicMessage" class="text-[#ff9999] text-base leading-relaxed font-bold">النظام يعترف بقوتك. استمر في الصعود.</p>
+                </div>
+                <button onclick="BossSystem.hideEpic()" class="sl-btn-gold text-white font-black py-3 px-12 text-base tracking-widest uppercase font-raj border-2 border-[#ffd700] rounded-lg hover:bg-[#ffd700]/20" style="color: #ffd700;">
+                    <span data-i18n="accept">ACCEPT</span> (متابعة)
+                </button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
